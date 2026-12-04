@@ -92,6 +92,9 @@ h1.name{font-size:clamp(58px,13vw,164px);line-height:.92;letter-spacing:-.045em;
   font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--ink3);text-transform:uppercase}
 .scrollhint span.l{width:44px;height:1px;background:linear-gradient(90deg,var(--ink3),transparent)}
 @media(max-width:700px){.scrollhint{display:none}}
+@media(max-width:560px){.hide-s{display:none}.nav{gap:0}.nav a.cta{padding:8px 14px}
+  .name-row{display:block}.name-row .en{display:block;letter-spacing:.15em;font-size:10px;margin-top:14px}
+  .orb.a{opacity:.34;width:380px;height:380px}.orb.b{opacity:.28}}
 
 .sec{padding:92px 0 16px}
 .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;
@@ -202,7 +205,7 @@ a.afile:hover .dl{stroke:var(--lime)}
     <nav class="nav" id="nav">
       <a href="#p1" class="hide-m">盲盒</a>
       <a href="#p2">知拾</a>
-      <a href="#p3">集市</a>
+      <a href="#p3" class="hide-s">集市</a>
       <a href="#p4" class="hide-m">报账</a>
       <a href="#contact">联系</a>
       <a href="https://toki-cyy.github.io/zhishi/" target="_blank" rel="noopener" class="cta">看原型</a>
