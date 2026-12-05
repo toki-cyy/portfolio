@@ -439,6 +439,18 @@ body.film #sun{opacity:1}
   #s0 .kbox{flex:none}
   .cover-img{overflow:visible!important;place-items:stretch!important}
 }
+
+/* 编辑模式 */
+#edbar{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);z-index:200;
+  display:none;align-items:center;gap:10px;background:#22311F;color:#F3F6E8;
+  padding:9px 12px;border-radius:12px;box-shadow:0 12px 34px rgba(20,30,18,.35);font-size:12.5px}
+body.edt #edbar{display:flex}
+body.edt [contenteditable="true"]{outline:1px dashed rgba(120,150,110,.55);outline-offset:2px;border-radius:2px}
+body.edt [contenteditable="true"]:focus{outline:2px solid #7FA46E;background:rgba(255,255,255,.55)}
+#edbar button{border:none;border-radius:8px;padding:7px 13px;font-family:inherit;font-size:12.5px;
+  cursor:pointer;background:#DFE7CE;color:#22311F;font-weight:600}
+#edbar button.g{background:transparent;color:#CFE0BE;font-weight:400}
+#edbar span{opacity:.72}
 </style>
 </head>
 <body>
@@ -868,6 +880,9 @@ body.film #sun{opacity:1}
   <video id="dlvid" controls playsinline style="display:none"></video>
 </div>
 
+<div id="edbar"><span>点任意文字直接改</span>
+  <button id="edSave">下载改好的文件</button>
+  <button class="g" id="edExit">退出编辑</button></div>
 <canvas id="wind"></canvas>
 <div id="sun"></div>
 <div id="grain"></div>
@@ -945,6 +960,7 @@ body.film #sun{opacity:1}
     st.addEventListener('click',function(e){
       if(isMobile())return;
       if(e.target.closest('.kwi')||e.target.closest('a,button'))return;
+      if(window.__editing)return;
       if(window.__seedBurst)window.__seedBurst(e.clientX,e.clientY);
       go(idx+1);
     });
@@ -1098,6 +1114,48 @@ body.film #sun{opacity:1}
     sw.classList.remove('on');void sw.offsetWidth;sw.classList.add('on');
     /* 种子被风带起：右侧加速重生 */
     for(var i=0;i<P.length;i++){P[i].vx+=Math.random()*1.6;}
+  };
+})();
+</script>
+
+<script>
+/* 文案编辑模式：地址后加 ?edit=1 开启 */
+(function(){
+  if(!/[?&]edit=1/.test(location.search))return;
+  document.body.classList.add('edt');
+  window.__editing=true;
+  var SEL='h1,h2,h3,h4,h5,p,li,td,th,em,b,span.lbl,.kwi b,.kwi em,.cnum,.ctitle,.csub,.cend,.tag,.num,.no,.q,.t2,.sub,.pg,.tq';
+  function make(){
+    [].forEach.call(document.querySelectorAll('.slide '+SEL.split(',').join(',.slide ')),function(e){
+      if(e.querySelector('img,svg,video,canvas'))return;
+      if(e.children.length>0)return;
+      e.setAttribute('contenteditable','true');
+    });
+  }
+  make();
+  document.getElementById('edExit').onclick=function(){
+    location.href=location.pathname;
+  };
+  document.getElementById('edSave').onclick=function(){
+    var c=document.documentElement.cloneNode(true);
+    ['wind','sun','grain','sweep','edbar'].forEach(function(id){
+      var e=c.querySelector('#'+id); if(e)e.remove();
+    });
+    var d=c.querySelector('#dots'); if(d)d.innerHTML='';
+    [].forEach.call(c.querySelectorAll('.wm'),function(e){e.remove();});
+    [].forEach.call(c.querySelectorAll('[contenteditable]'),function(e){e.removeAttribute('contenteditable')});
+    [].forEach.call(c.querySelectorAll('.slide'),function(e){e.classList.remove('on')});
+    var s0=c.querySelector('#s0'); if(s0)s0.classList.add('on');
+    var st=c.querySelector('#stage'); if(st)st.removeAttribute('style');
+    var tr=c.querySelector('#track'); if(tr)tr.removeAttribute('style');
+    var vd=c.querySelector('#dlvid'); if(vd){vd.removeAttribute('src');vd.removeAttribute('style');}
+    var im=c.querySelector('#dlimg'); if(im){im.removeAttribute('src');im.removeAttribute('style');}
+    var bd=c.querySelector('body'); if(bd)bd.className='';
+    var html='<!DOCTYPE html>\n'+c.outerHTML;
+    var blob=new Blob([html],{type:'text/html;charset=utf-8'});
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);a.download='index.html';a.click();
+    document.getElementById('edbar').querySelector('span').textContent='已下载 index.html，覆盖仓库同名文件即可';
   };
 })();
 </script>
