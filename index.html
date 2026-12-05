@@ -271,7 +271,7 @@ body.c0 .arrows{opacity:0;pointer-events:none;transition:opacity .35s}
   .contact{gap:8px}
   .contact .btn{padding:9px 14px;font-size:12px}
 }
-.matbar{position:absolute;right:88px;bottom:46px;display:flex;gap:8px;z-index:5}
+.matbar{position:absolute;left:88px;right:132px;bottom:46px;justify-content:flex-end;display:flex;gap:8px;z-index:5}
 .mbtn{display:flex;align-items:center;gap:6px;padding:7px 13px;border-radius:20px;border:1px solid #E2D5DB;text-decoration:none;
   background:rgba(255,255,255,.9);font-size:11.5px;color:#3B5346;cursor:pointer;letter-spacing:.03em;
   transition:.22s;font-family:inherit}
@@ -381,7 +381,7 @@ body.film #sun{opacity:1}
   .flow{flex-direction:column!important;gap:8px!important}
   .flow .ar{transform:rotate(90deg);align-self:center}
   .flow .st{width:100%!important;min-width:0!important}
-  .matbar{position:static!important;right:auto!important;bottom:auto!important;
+  .matbar{justify-content:center;position:static!important;right:auto!important;bottom:auto!important;
     margin:18px 0 0;display:flex;flex-wrap:wrap;gap:8px}
   .matbar .mbtn{font-size:12.5px;padding:9px 13px}
   .dlg{padding:14px}
@@ -662,7 +662,7 @@ body.edt [contenteditable="true"]:focus{outline:2px solid #7FA46E;background:rgb
       <h2 class="rv d1" style="font-size:31px">六款场景 + 一套底座，<span class="hl">横向可拼</span>才是产品。</h2>
       <div class="rv d2" style="display:grid;grid-template-columns:1.05fr .95fr;gap:28px;margin-top:16px">
         <div>
-          <div class="lbl">产品架构</div>
+          <div class="lbl">产品架构 · 真后端版本（Node 原生 http）</div>
           <div class="arch">
             <div class="bx k"><b>系列层 · 六款场景</b><span>秋光 / 夜灯 / 红门 / 钟楼 / 银杏 / 柳树，覆盖校园六个记忆点</span></div>
             <div class="bx"><b>结构层 · 2.5 头身 + 统一底座</b><span>同一底座尺寸，六款横向拼成一条校园微缩走廊</span></div>
@@ -742,7 +742,7 @@ body.edt [contenteditable="true"]:focus{outline:2px solid #7FA46E;background:rgb
         </div>
       </div>
     </div>
-        <div class="ft"><span>陈园园 · 作品集</span><div class="matlink"><span class="k">可点开</span><a href="https://scu-secondhand-market.onrender.com" target="_blank" rel="noopener"><i>◈</i>线上真实版本</a></div>
+        <div class="ft"><span>陈园园 · 作品集</span><div class="matlink"><span class="k">可点开</span><a href="https://toki-cyy.github.io/scu-market-demo/" target="_blank" rel="noopener"><i>◈</i>在线体验 · 能直接点</a></div>
 <span>07 / 13</span></div>
   </section>
 
@@ -787,7 +787,7 @@ body.edt [contenteditable="true"]:focus{outline:2px solid #7FA46E;background:rgb
         </div>
       </div>
     </div>
-        <div class="ft"><span>陈园园 · 作品集</span><div class="matlink"><span class="k">可点开</span><a href="https://scu-secondhand-market.onrender.com" target="_blank" rel="noopener"><i>◈</i>线上真实版本</a></div>
+        <div class="ft"><span>陈园园 · 作品集</span><div class="matlink"><span class="k">可点开</span><a href="https://toki-cyy.github.io/scu-market-demo/" target="_blank" rel="noopener"><i>◈</i>在线体验 · 能直接点</a></div>
 <span>08 / 13</span></div>
   </section>
 
@@ -796,23 +796,28 @@ body.edt [contenteditable="true"]:focus{outline:2px solid #7FA46E;background:rgb
     <div style="padding:4px 88px 0">
       <div class="lbl">真实界面：列表 / 发布时实时匹配 / 后台标签库</div>
       <div class="rv d1" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
-        <div class="shot" style="height:296px;border-radius:10px;overflow:hidden;border:1px solid var(--line);box-shadow:0 8px 22px rgba(64,90,72,.09)"><img src="assets/img/mkt-list.jpg" alt="商品列表"></div>
-        <div class="shot" style="height:296px;border-radius:10px;overflow:hidden;border:1px solid var(--line);box-shadow:0 8px 22px rgba(64,90,72,.09)"><img src="assets/img/mkt-post.jpg" alt="发布时实时匹配"></div>
-        <div class="shot" style="height:296px;border-radius:10px;overflow:hidden;border:1px solid var(--line);box-shadow:0 8px 22px rgba(64,90,72,.09)"><img src="assets/img/mkt-admin.jpg" alt="后台标签库"></div>
+        <div class="shot" style="height:208px;border-radius:10px;overflow:hidden;border:1px solid var(--line);box-shadow:0 8px 22px rgba(64,90,72,.09)"><img src="assets/img/mkt-list.jpg?v=2" alt="商品列表"></div>
+        <div class="shot" style="height:208px;border-radius:10px;overflow:hidden;border:1px solid var(--line);box-shadow:0 8px 22px rgba(64,90,72,.09)"><img src="assets/img/mkt-post.jpg?v=2" alt="发布时实时匹配"></div>
+        <div class="shot" style="height:208px;border-radius:10px;overflow:hidden;border:1px solid var(--line);box-shadow:0 8px 22px rgba(64,90,72,.09)"><img src="assets/img/mkt-admin.jpg?v=2" alt="后台标签库"></div>
       </div>
-      <div class="rv d2" style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px">
+      <div class="rv d2" style="margin-top:14px;padding:10px 14px;background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:9px">
+        <b style="font-size:11.5px;color:var(--pink-d);letter-spacing:.06em">30 秒路径</b>
+        <span style="font-size:11.5px;color:var(--ink2);line-height:1.9">　① 登录页点「一键填入学生账号」→ ② 点任意商品卡进详情 → ③ 详情页点「私信卖家」，开场白自带商品名 → ④ 顶部「发布闲置」，边写边点「✦ 智能识标签」，右侧给最接近的三条在售 → ⑤ 「求购大厅」提一条，返回最匹配的在售</span>
+      </div>
+      <div class="rv d3" style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:12px">
         <div style="border-top:2px solid var(--pink);padding-top:8px"><b style="font-size:20px;color:var(--pink-d);font-family:'Noto Serif SC',serif">22</b><p class="sm" style="font-size:11px;margin-top:2px">接口全部跑通</p></div>
         <div style="border-top:2px solid var(--pink);padding-top:8px"><b style="font-size:20px;color:var(--pink-d);font-family:'Noto Serif SC',serif">55 分</b><p class="sm" style="font-size:11px;margin-top:2px">有效匹配阈值</p></div>
         <div style="border-top:2px solid var(--pink);padding-top:8px"><b style="font-size:20px;color:var(--pink-d);font-family:'Noto Serif SC',serif">67 条</b><p class="sm" style="font-size:11px;margin-top:2px">离线兜底词表</p></div>
         <div style="border-top:2px solid var(--pink);padding-top:8px"><b style="font-size:20px;color:var(--pink-d);font-family:'Noto Serif SC',serif">0</b><p class="sm" style="font-size:11px;margin-top:2px">第三方依赖</p></div>
       </div>
-      <p class="rv d3" style="margin-top:12px;font-size:11.5px;color:var(--ink3);line-height:1.7">系统已部署可用，但没有真实用户；以上是设计与实现口径，不是运营数据。演示账号 <b style="color:var(--ink2)">2026131400001 / ScuStudent2026!</b>（Render 免费实例休眠，首次打开等 20–60 秒）。</p>
+      <p class="rv d4" style="margin-top:12px;font-size:11.5px;color:var(--ink3);line-height:1.7">两个版本，别混：<b style="color:var(--ink2)">线上演示版</b>是纯前端，数据存浏览器 localStorage，刷新不丢、换浏览器回到初始 24 件，匹配用中文 2-gram 重合 + 类目加权，点开即用；<b style="color:var(--ink2)">真后端</b>（Node 原生 http + SQLite，Embedding 主通道、待审队列、私信会话隔离）在另一个仓库，本地一键启动。系统没有真实用户，以上是设计与实现口径，不是运营数据。学生账号 <b style="color:var(--ink2)">2026131400001 / ScuStudent2026!</b>，管理员 <b style="color:var(--ink2)">2026000000001 / ScuAdmin2026!</b>（后台有 4 件待审）。</p>
     </div>
     <div class="matbar">
-      <a class="mbtn" href="https://scu-secondhand-market.onrender.com" target="_blank" rel="noopener" style="border-color:#C6546A;background:#FDF6F7;color:#8C1A2C;font-weight:600"><i>◈</i>线上真实版本</a>
-      <a class="mbtn" href="market/index.html" target="_blank" rel="noopener"><i>◇</i>离线静态版</a>
-      <button class="mbtn" data-mat="user"><i>▶</i>用户端演示</button>
-      <button class="mbtn" data-mat="admin"><i>▶</i>后台演示</button>
+      <a class="mbtn" href="https://toki-cyy.github.io/scu-market-demo/" target="_blank" rel="noopener" style="border-color:#C6546A;background:#FDF6F7;color:#8C1A2C;font-weight:600"><i>◈</i>打开演示</a>
+      <a class="mbtn" href="https://github.com/toki-cyy/scu-secondhand-market" target="_blank" rel="noopener"><i>◇</i>后端源码</a>
+      <a class="mbtn" href="https://github.com/toki-cyy/scu-market-demo" target="_blank" rel="noopener"><i>◇</i>演示源码</a>
+      <button class="mbtn" data-mat="user"><i>▶</i>用户端</button>
+      <button class="mbtn" data-mat="admin"><i>▶</i>后台</button>
     </div>
     <div class="ft"><span>陈园园 · 作品集</span>
 <span>09 / 13</span></div>
@@ -899,8 +904,9 @@ body.edt [contenteditable="true"]:focus{outline:2px solid #7FA46E;background:rgb
       </div>
       <div class="contact rv d6">
         <a class="btn" href="mailto:2148188478@qq.com">2148188478@qq.com</a>
+        <a class="btn ghost" href="https://github.com/toki-cyy/scu-secondhand-market" target="_blank" rel="noopener">集市 · 后端源码<svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <a class="btn ghost" href="zhishi-plan.html" target="_blank" rel="noopener">知拾 · 产品方案</a>
-        <a class="btn ghost" href="market/index.html" target="_blank" rel="noopener">校园集市 · 可操作 Demo</a>
+        <a class="btn" style="background:#8C1A2C;color:#fff;border-color:#8C1A2C" href="https://toki-cyy.github.io/scu-market-demo/" target="_blank" rel="noopener">校园集市 · 在线体验<svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <a class="btn ghost" href="https://toki-cyy.github.io/zhishi/" target="_blank" rel="noopener">在线原型<svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <a class="btn ghost" href="blindbox-plan.html" target="_blank" rel="noopener">盲盒 · 完整方案</a>
         <a class="btn ghost" href="baozhang-plan.html" target="_blank" rel="noopener">报账 · 完整方案</a>
@@ -1008,7 +1014,7 @@ body.edt [contenteditable="true"]:focus{outline:2px solid #7FA46E;background:rgb
   (function(){
     var dlg=document.getElementById('dlg'),im=document.getElementById('dlimg'),vd=document.getElementById('dlvid');
     var MAP={user:'assets/market-user-demo.mp4',admin:'assets/market-admin-demo.mp4',
-             l:'assets/img/mkt-list.jpg',p:'assets/img/mkt-post.jpg',a:'assets/img/mkt-admin.jpg'};
+             l:'assets/img/mkt-list.jpg?v=2',p:'assets/img/mkt-post.jpg?v=2',a:'assets/img/mkt-admin.jpg?v=2'};
     function close(){dlg.classList.remove('on');vd.pause();vd.removeAttribute('src');vd.load();}
     document.querySelectorAll('.mbtn').forEach(function(btn){
       btn.addEventListener('click',function(e){
