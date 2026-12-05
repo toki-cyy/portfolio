@@ -238,6 +238,13 @@ body.c0 .arrows{opacity:0;pointer-events:none;transition:opacity .35s}
   .s6-fig>div:last-child{height:auto!important;grid-template-columns:1fr 1fr!important;grid-template-rows:none!important}
   .s6-fig>div:last-child>div{aspect-ratio:1}
   .s6-pts{grid-template-columns:1fr!important;gap:12px!important}
+  /* 盲盒原型页：三视图 + 六款矩阵（内联栅格在手机上会竖成一条） */
+  #s7 .rv.d1{grid-template-columns:1fr!important;gap:10px!important}
+  #s7 .rv.d1>div:first-child{height:auto!important;aspect-ratio:4/3}
+  #s7 .rv.d1>div:last-child{height:auto!important;grid-template-columns:1fr 1fr!important;grid-template-rows:auto!important;gap:8px!important}
+  #s7 .rv.d1>div:last-child .shot{height:auto!important;aspect-ratio:1}
+  #s7 .rv.d2{grid-template-columns:1fr 1fr!important;gap:12px!important;margin-top:16px!important}
+  #s7 .rv.d2>div{border-top-width:2px}
   h1.big{font-size:60px}
   h2{font-size:29px;line-height:1.32}
   .lead{font-size:16px}
@@ -661,7 +668,7 @@ body.edt [contenteditable="true"]:focus{outline:2px solid #7FA46E;background:rgb
       <h2 class="rv d1" style="font-size:31px">六款场景 + 一套底座，<span class="hl">横向可拼</span>才是产品。</h2>
       <div class="rv d2" style="display:grid;grid-template-columns:1.05fr .95fr;gap:28px;margin-top:16px">
         <div>
-          <div class="lbl">产品架构 · 真后端版本（Node 原生 http）</div>
+          <div class="lbl">产品架构</div>
           <div class="arch">
             <div class="bx k"><b>系列层 · 六款场景</b><span>秋光 / 夜灯 / 红门 / 钟楼 / 银杏 / 柳树，覆盖校园六个记忆点</span></div>
             <div class="bx"><b>结构层 · 2.5 头身 + 统一底座</b><span>同一底座尺寸，六款横向拼成一条校园微缩走廊</span></div>
@@ -752,7 +759,7 @@ body.edt [contenteditable="true"]:focus{outline:2px solid #7FA46E;background:rgb
       <p class="lead rv d2" style="margin-top:8px;font-size:13px">语义走 Embedding（text-embedding-3-small，OpenAI 兼容协议）算余弦相似度；没配密钥或接口超时，降级成本地中文二元词切分 + 同义词表算重叠，页面标注「本地语义匹配」，用户看得见这一条是模型推的还是本机算的。向量按文本哈希存进 SQLite，同一段描述不重复调用。</p>
       <div class="rv d3" style="display:grid;grid-template-columns:1.06fr .94fr;gap:24px;margin-top:14px">
         <div>
-          <div class="lbl">产品架构</div>
+          <div class="lbl">产品架构 · 真后端版本（Node 原生 http）</div>
           <div class="arch">
             <div class="lx lv c3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:9px">
               <div class="bx"><b>浏览器</b><span>12 页 + 14 脚本，无框架</span></div>
