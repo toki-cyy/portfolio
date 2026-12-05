@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>陈园园 · 作品集</title>
 <meta name="description" content="陈园园，四川大学信息资源管理 2028 届。四个项目：知拾、校庆盲盒、校园二手集市、经费报账协同。">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23F2A0BF'/%3E%3Ccircle cx='50' cy='50' r='18' fill='%23FFFBF8'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%239C7C6A'/%3E%3Ccircle cx='50' cy='50' r='18' fill='%23FFFBF8'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@300;400;500;600;700&display=swap">
 <style>
 :root{
-  --cream:#F5F8F0; --paper:#FCFEF8;
-  --pink:#D293AC; --pink-d:#A25070; --pink-l:#F1DDE4; --pink-ll:#F9F0F2;
-  --mint:#4F8365; --mint-d:#274C39; --mint-l:#E1EDE2;
-  --ink:#20302A; --ink2:#5A6B60; --ink3:#94A196;
-  --line:#DEE6D8;
+  --cream:#EDF0DE; --paper:#F7F9EA;
+  --pink:#A9717F; --pink-d:#7A4450; --pink-l:#E7DBD8; --pink-ll:#F1F2E2;
+  --mint:#5C7F4B; --mint-d:#2C4230; --mint-l:#DFE7CE;
+  --ink:#1E2B21; --ink2:#4E5D48; --ink3:#89947B;
+  --line:#D9E1C8;
   --sh:0 14px 40px rgba(47,79,58,.11);
 }
 *{margin:0;padding:0;box-sizing:border-box}
@@ -283,7 +283,7 @@ body.c0 .arrows{opacity:0;pointer-events:none;transition:opacity .35s}
 .dlg .x{position:absolute;top:26px;right:34px;width:38px;height:38px;border-radius:50%;border:0;
   background:rgba(255,255,255,.16);color:#fff;font-size:18px;cursor:pointer;line-height:1}
 .dlg .x:hover{background:rgba(255,255,255,.3)}
-.slide:not(#s0){background-image:linear-gradient(rgba(252,254,248,.60),rgba(252,254,248,.60)),url(assets/img/bg-inner.jpg)!important;
+.slide:not(#s0){background-image:linear-gradient(rgba(247,249,234,.50),rgba(247,249,234,.50)),url(assets/img/bg-inner.jpg)!important;
   background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important}
 #s0{background:#F8FBF4 url(assets/img/cover.jpg?v=34) center 45%/cover no-repeat!important}
 /* ===== 产品经理叙述组件 ===== */
@@ -354,6 +354,59 @@ body.film #sun{opacity:1}
   #wind{opacity:.5}
   .slide.on .body>*{animation-duration:.6s;animation-delay:calc(var(--i,0) * 30ms)}
 }
+
+@media (max-width:900px){
+  .brand{display:none}
+  .wm{font-size:150px!important;right:6px!important;bottom:-18px!important;opacity:.05!important}
+  .ctwrap,.wrap{padding-left:0;padding-right:0}
+  .arch{grid-template-columns:1fr!important;gap:10px!important}
+  .arch .lv{display:flex;flex-direction:row;gap:10px;overflow-x:auto}
+  .fgrid{grid-template-columns:1fr 1fr!important;gap:10px!important}
+  .flow{flex-direction:column!important;gap:8px!important}
+  .flow .ar{transform:rotate(90deg);align-self:center}
+  .flow .st{width:100%!important;min-width:0!important}
+  .matbar{position:static!important;right:auto!important;bottom:auto!important;
+    margin:18px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+  .matbar .mbtn{font-size:12.5px;padding:9px 13px}
+  .dlg{padding:14px}
+  .dlg video,.dlg img{max-width:100%!important;max-height:80svh!important}
+  .cont{grid-template-columns:1fr!important;gap:14px!important}
+  .toc .tr{grid-template-columns:46px 1fr!important;grid-template-areas:none!important;
+    row-gap:7px!important;padding:16px 2px!important;gap:0 12px!important}
+  .toc .tn{grid-column:1!important;grid-row:1!important;grid-area:auto!important}
+  .toc .tm{grid-column:2!important;grid-row:1!important;grid-area:auto!important}
+  .toc .tq{grid-column:2!important;grid-row:2!important;grid-area:auto!important}
+  .toc .tr .pg,.toc .tr .go{display:none}
+  .toc .tq{font-size:12.5px;color:var(--ink2)}
+  .toc .tn{font-size:16px;align-self:start;padding-top:3px}
+  .toc .tm h4{font-size:19px}
+  .num b{font-size:26px!important}
+  .slide{padding:30px 18px 58px!important;border-top:1px solid rgba(255,255,255,.65)}
+  .slide:first-child{border-top:none}
+  .dots{bottom:12px}
+  .arrows{bottom:12px;right:16px}
+  .arrows button{width:34px;height:34px}
+  .ft{font-size:10.5px}
+  table.tb{font-size:11.5px}
+  h2{font-size:25px!important}
+  .ctitle{font-size:27px!important}
+}
+
+/* 目录页 */
+.toc{display:grid;gap:0;margin-top:6px;border-top:1px solid var(--line)}
+.toc .tr{display:grid;grid-template-columns:76px 300px 1fr 92px 26px;
+  grid-template-areas:"tn tm tq pg go";align-items:center;gap:18px;
+  padding:17px 6px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;
+  transition:background .4s,padding-left .4s,box-shadow .4s;cursor:pointer}
+.toc .tr:hover{background:rgba(255,255,255,.68);padding-left:16px;border-radius:14px}
+.toc .tn{grid-area:tn;font-family:"Noto Serif SC",serif;font-size:19px;color:var(--pink);letter-spacing:.06em}
+.toc .tm{grid-area:tm}
+.toc .tm h4{font-family:"Noto Serif SC",serif;font-size:21px;font-weight:600;color:var(--ink);letter-spacing:.02em}
+.toc .tm p{font-size:11.5px;color:var(--ink3);margin-top:3px;letter-spacing:.04em}
+.toc .tq{grid-area:tq;font-size:13.5px;color:var(--ink2);line-height:1.6}
+.toc .pg{grid-area:pg;font-size:11px;color:var(--ink3);letter-spacing:.1em;text-align:right}
+.toc .go{grid-area:go;font-family:serif;font-size:20px;color:var(--pink);text-align:right;opacity:.55;transition:transform .4s,opacity .4s}
+.toc .tr:hover .go{transform:translateX(4px);opacity:1}
 </style>
 </head>
 <body>
@@ -375,54 +428,42 @@ body.film #sun{opacity:1}
 
   <section class="slide" id="s1">
     <div class="ctwrap">
-      <div class="cnum">01 · FOUR PROJECTS</div>
-      <h2 class="ctitle">四个项目，四道<em>不同</em>的题</h2>
-      <p class="csub">需求诊断 · 成本约束 · 撮合链路 · 规则建模 —— 同一套判断动作的四次应用</p>
-      <div class="cont">
-        <div class="cd">
-          <div class="no">01</div>
-          <div class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.2"/><path d="M15.6 15.6L21 21"/></svg></div>
-          <span class="t2">需求诊断 · 0→1 方案</span>
-          <h4>知拾</h4>
-          <p class="sub">个人知识管理工具</p>
-          <p>收藏率 87%、复用率 40%，用户自述"懒"属归因偏差。问卷定比例、深访定动因，把需求从「检索」重定义为「唤起」。</p>
-          <div class="num"><b>87% → 40%</b><span>收藏率与复用率的断层</span></div>
-          <span class="q">先证伪需求表述，再决定功能边界。</span>
-        </div>
-        <div class="cd g">
-          <div class="no">02</div>
-          <div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="12" rx="2"/><path d="M4 11h16M9 7V5h6v2"/></svg></div>
-          <span class="t2">成本约束 · SKU 决策</span>
-          <h4>百卅微光</h4>
-          <p class="sub">川大 130 周年校庆盲盒</p>
-          <p>模具与打样占预算 62%，造型自由度被成本锁死。2.5 头身是可行域里的解，SKU 由 4 收紧为 3 保辨识度。</p>
-          <div class="num"><b>62%</b><span>模具打样占整体预算</span></div>
-          <span class="q">约束先行：先算清成本结构，再定创意。</span>
-        </div>
-        <div class="cd">
-          <div class="no">03</div>
-          <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 9h16l-1.6 10H5.6z"/><path d="M8.6 9a3.4 3.4 0 0 1 6.8 0"/></svg></div>
-          <span class="t2">撮合链路 · 范围取舍</span>
-          <h4>校园集市</h4>
-          <p class="sub">校园二手交易平台</p>
-          <p>浏览到成交转化不足 3%，瓶颈在「找不到」而非「逛不够」。砍信息流与即时聊天，14 页面 9 接口全部指向撮合。</p>
-          <div class="num"><b>14 / 9</b><span>页面 / 接口，全部服务撮合</span></div>
-          <span class="q">单点验证优先于闭环完整。</span>
-        </div>
-        <div class="cd g">
-          <div class="no">04</div>
-          <div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></div>
-          <span class="t2">规则建模 · 流程改造</span>
-          <h4>学院报账</h4>
-          <p class="sub">报销流程线上化</p>
-          <p>口头规则散落、例外无出口，退回多发生在提交前。梳理 9 个状态与 6 条例外分支，用前置校验替代事后审核。</p>
-          <div class="num"><b>9 + 6</b><span>状态机节点与例外分支</span></div>
-          <span class="q">异常分支才是真需求，规则先于界面。</span>
-        </div>
+      <div class="cnum">CONTENTS</div>
+      <h2 class="ctitle">四道题，四段<em>推演</em></h2>
+      <p class="csub">每个项目都按同一条线走完：背景 → 问题定义 → 架构 → 功能 → 流程 → 原型 → 效果。点任意一题直接进入。</p>
+      <div class="toc">
+        <a class="tr" data-s="2">
+          <span class="tn">01</span>
+          <div class="tm"><h4>知拾</h4><p>个人知识管理工具 · 课程项目</p></div>
+          <p class="tq">一个只进不出的收藏夹，问题到底出在哪一步</p>
+          <span class="pg">P02 – P04</span>
+          <span class="go">›</span>
+        </a>
+        <a class="tr" data-s="5">
+          <span class="tn">02</span>
+          <div class="tm"><h4>百卅微光</h4><p>川大 130 周年校庆盲盒</p></div>
+          <p class="tq">预算被模具吃掉一半，造型还能怎么定</p>
+          <span class="pg">P05 – P07</span>
+          <span class="go">›</span>
+        </a>
+        <a class="tr" data-s="8">
+          <span class="tn">03</span>
+          <div class="tm"><h4>校园集市</h4><p>校园二手交易平台</p></div>
+          <p class="tq">有人逛没人买，瓶颈在流量还是在匹配</p>
+          <span class="pg">P08 – P10</span>
+          <span class="go">›</span>
+        </a>
+        <a class="tr" data-s="11">
+          <span class="tn">04</span>
+          <div class="tm"><h4>学院报账</h4><p>报销流程线上化</p></div>
+          <p class="tq">单子总是被打回，是谁在什么时候卡住的</p>
+          <span class="pg">P11 – P12</span>
+          <span class="go">›</span>
+        </a>
       </div>
-      <p class="cend">四道题不同，判断动作是同一个。</p>
+      <p class="cend">四道题不同，判断的动作是同一个。</p>
     </div>
-    <div class="ft"><span>陈园园 · 作品集</span><span>01 / 10</span></div>
+    <div class="ft"><span>陈园园 · 作品集</span><span>01 / 13</span></div>
   </section>
 
   <section class="slide" id="s2">
@@ -854,6 +895,9 @@ body.film #sun{opacity:1}
     }
     setTimeout(function(){busy=false;},820);
   }
+  [].forEach.call(document.querySelectorAll('.toc .tr'),function(a){
+    a.addEventListener('click',function(e){e.preventDefault();go(parseInt(a.dataset.s,10));});
+  });
   document.getElementById('next').addEventListener('click',function(){go(idx+1);});
   document.getElementById('prev').addEventListener('click',function(){go(idx-1);});
 

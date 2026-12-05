@@ -3,301 +3,454 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>校园二手集市 · 可交互 Demo</title>
+<title>校园二手集市 · 三因子匹配 Demo</title>
 <style>
-:root{--wine:#8C1A2C;--wine-d:#6B1220;--pink:#F2E3E6;--ink:#1E2328;--ink2:#5B6570;--ink3:#98A1AA;
---line:#E8E2DF;--bg:#F7F3EF;--ok:#0F7A52;--gold:#C79A4B}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
--webkit-font-smoothing:antialiased;font-size:14px}
-header{background:linear-gradient(90deg,var(--wine-d),var(--wine));color:#fff;height:58px;display:flex;
-align-items:center;padding:0 26px;gap:26px;position:sticky;top:0;z-index:40;box-shadow:0 2px 14px rgba(107,18,32,.22)}
-.logo{font-weight:700;letter-spacing:.06em;font-size:16px;display:flex;align-items:center;gap:9px}
-.logo i{width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;font-style:normal;font-size:12px}
-nav{display:flex;gap:4px;margin-left:8px}
-nav button{background:none;border:0;color:rgba(255,255,255,.72);font-size:13.5px;padding:8px 14px;border-radius:8px;
-cursor:pointer;font-family:inherit;letter-spacing:.02em;transition:.2s}
-nav button:hover{background:rgba(255,255,255,.1);color:#fff}
-nav button.on{background:rgba(255,255,255,.16);color:#fff;font-weight:600}
-.who{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:12.5px;color:rgba(255,255,255,.85)}
-.who span{background:rgba(255,255,255,.14);padding:5px 11px;border-radius:20px}
-main{max-width:1180px;margin:0 auto;padding:26px 22px 80px}
-.view{display:none}
-.view.on{display:block;animation:fade .32s ease}
-@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.bar{display:flex;align-items:center;gap:10px;margin-bottom:18px;flex-wrap:wrap}
-.chip{padding:6px 14px;border-radius:20px;border:1px solid var(--line);background:#fff;font-size:12.5px;
-color:var(--ink2);cursor:pointer;transition:.2s}
-.chip:hover{border-color:#D9B9C0;color:var(--wine)}
-.chip.on{background:var(--wine);border-color:var(--wine);color:#fff;font-weight:600}
-.search{margin-left:auto;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);
-border-radius:22px;padding:7px 15px;min-width:250px}
-.search input{border:0;outline:0;font-size:13px;flex:1;font-family:inherit;background:none}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:16px}
-.card{background:#fff;border:1px solid var(--line);border-radius:13px;overflow:hidden;cursor:pointer;
-transition:.24s;box-shadow:0 1px 3px rgba(30,35,40,.04)}
-.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(30,35,40,.1);border-color:#E3CBD1}
-.ph{height:158px;display:grid;place-items:center;font-size:50px;position:relative}
-.ph span{filter:grayscale(.55) opacity(.82) drop-shadow(0 6px 12px rgba(0,0,0,.08))}
-.ph b{position:absolute;right:10px;bottom:10px;font-size:10.5px;font-weight:500;background:rgba(255,255,255,.9);
-color:var(--ink2);padding:3px 8px;border-radius:20px}
-.cb{padding:13px 15px 15px}
-.cb h4{font-size:14px;line-height:1.5;font-weight:600;margin-bottom:9px;color:var(--ink)}
-.price{color:var(--wine);font-weight:700;font-size:19px;letter-spacing:-.01em}
-.price s{color:var(--ink3);font-size:11.5px;font-weight:400;margin-left:6px}
-.tags{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
-.tag{font-size:10.5px;padding:3px 8px;border-radius:5px;background:#F6F1EE;color:#8A7A6E}
-.tag.ai{background:#EEF3FA;color:#3A5D8F}
-.meta{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink3);margin-top:12px;
-padding-top:11px;border-top:1px dashed #EFE9E5}
-.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px 28px;box-shadow:0 1px 3px rgba(30,35,40,.04)}
-.panel h3{font-size:17px;margin-bottom:6px}
-.panel .hint{font-size:12.5px;color:var(--ink3);margin-bottom:22px;line-height:1.8}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.fld{margin-bottom:18px}
-.fld label{display:block;font-size:12.5px;color:var(--ink2);margin-bottom:7px;font-weight:500}
-.fld label i{color:var(--wine);font-style:normal;margin-left:2px}
-.fld input,.fld select,.fld textarea{width:100%;height:42px;border:1px solid #E2DAD5;border-radius:9px;padding:0 13px;
-font-size:13.5px;font-family:inherit;outline:0;transition:.2s;background:#fff;color:var(--ink)}
-.fld textarea{height:74px;padding:11px 13px;resize:vertical}
-.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--wine);box-shadow:0 0 0 3px rgba(140,26,44,.08)}
-.fld .tip{font-size:11.5px;margin-top:6px;color:var(--ink3)}
-.fld .tip.ok{color:var(--ok)}
-.btn{height:42px;padding:0 22px;border-radius:9px;border:0;background:var(--wine);color:#fff;font-size:13.5px;
-cursor:pointer;font-family:inherit;font-weight:600;transition:.2s;letter-spacing:.02em}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --wine:#8A1B33; --wine-d:#6D1327; --wine-l:#A84055;
+  --bg:#F4F0EA; --card:#FFFFFF; --field:#FBF8F3;
+  --ink:#2B2422; --ink2:#6B625C; --ink3:#9C928B;
+  --line:#E7E0D6; --line2:#EFEAE2;
+  --ok:#3F8A5B; --red:#B3261E;
+  --sh:0 1px 3px rgba(60,30,30,.06),0 8px 24px rgba(60,30,30,.05);
+}
+body{background:var(--bg);color:var(--ink);
+  font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",-apple-system,sans-serif;
+  font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+
+.top{position:sticky;top:0;z-index:50;height:56px;background:var(--wine);
+  display:flex;align-items:center;padding:0 26px;gap:26px}
+.logo{display:flex;align-items:center;gap:9px;color:#fff;font-weight:600;font-size:15px;letter-spacing:.02em;white-space:nowrap}
+.logo .mk{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.16);
+  display:grid;place-items:center;font-family:Georgia,serif;font-size:14px;font-style:italic}
+.nav{display:flex;align-items:center;gap:2px;margin-left:auto}
+.nav a{padding:0 14px;height:56px;line-height:56px;color:rgba(255,255,255,.82);font-size:13px;
+  position:relative;transition:color .2s;white-space:nowrap}
+.nav a:hover{color:#fff}
+.nav a.on{color:#fff;font-weight:600}
+.nav a.on::after{content:"";position:absolute;left:14px;right:14px;bottom:14px;height:2px;background:#fff;border-radius:2px}
+.me{margin-left:14px;display:flex;align-items:center;gap:8px;background:#fff;color:var(--wine);
+  padding:4px 5px 4px 11px;border-radius:20px;font-size:12px;font-weight:600;white-space:nowrap}
+.me b{background:var(--wine);color:#fff;width:22px;height:22px;border-radius:50%;
+  display:grid;place-items:center;font-size:10px;font-weight:600}
+
+.wrap{max-width:1160px;margin:0 auto;padding:26px 24px 60px}
+.panel{background:var(--card);border-radius:12px;box-shadow:var(--sh);padding:26px 28px}
+.phead{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:6px;gap:14px}
+.phead h1{font-size:18px;font-weight:700;letter-spacing:.01em}
+.phead .meta{font-size:12px;color:var(--ink3);white-space:nowrap}
+.tip{font-size:12px;color:var(--ink3);margin-top:4px}
+
+.rows{margin-top:12px}
+.row{display:grid;grid-template-columns:64px 1fr 150px 130px 150px 118px;
+  align-items:center;gap:16px;padding:16px 6px;border-bottom:1px solid var(--line2);
+  cursor:pointer;transition:background .18s,padding-left .18s}
+.row:last-child{border-bottom:none}
+.row:hover{background:#FCFAF6;padding-left:12px;border-radius:8px}
+.thumb{width:64px;height:64px;border-radius:8px;background:#EFEAE2;display:grid;place-items:center;
+  font-size:26px;overflow:hidden}
+.rt{font-size:14.5px;font-weight:600;margin-bottom:2px}
+.rc{font-size:12px;color:var(--ink3)}
+.price{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.price s{display:block;font-size:11.5px;color:var(--ink3);font-weight:400;letter-spacing:0;text-decoration:line-through}
+.rtime{font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.rloc{font-size:12px;color:var(--ink2)}
+.rbtn{justify-self:end;font-size:12px;padding:6px 12px;border:1px solid var(--line);border-radius:6px;
+  color:var(--ink2);background:#fff;white-space:nowrap}
+.row:hover .rbtn{border-color:var(--wine);color:var(--wine)}
+.badge{display:inline-block;font-size:11px;padding:1px 7px;border-radius:4px;margin-left:6px;
+  background:#F6EDEF;color:var(--wine);vertical-align:1px}
+
+.form>*:nth-child(1){grid-column:1;grid-row:1}
+.form>*:nth-child(2){grid-column:2;grid-row:1}
+.form>*:nth-child(3){grid-column:1;grid-row:2}
+.form>*:nth-child(4){grid-column:2;grid-row:2}
+.form>*:nth-child(5){grid-column:1;grid-row:3}
+.form>*:nth-child(6){grid-column:2;grid-row:3}
+.form>*:nth-child(7){grid-column:1/-1;grid-row:4}
+.form>*:nth-child(8){grid-column:1;grid-row:5}
+.form>.upload{grid-column:2;grid-row:5}
+.form>.actions{grid-column:1/-1;grid-row:6}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:22px 40px;margin-top:22px}
+.fld{display:flex;flex-direction:column;gap:7px}
+.fld.wide{grid-column:1/-1}
+label{font-size:13px;color:var(--ink2)}
+label i{color:var(--red);font-style:normal;margin-left:2px}
+input,select,textarea{height:38px;padding:0 11px;border:1px solid var(--line);border-radius:6px;
+  background:var(--field);font-family:inherit;font-size:13.5px;color:var(--ink);outline:none;
+  transition:border-color .2s,background .2s;width:100%}
+textarea{height:76px;padding:9px 11px;resize:vertical;line-height:1.6}
+input:focus,select:focus,textarea:focus{border-color:var(--wine);background:#fff}
+input::placeholder{color:var(--ink3)}
+.hint{font-size:11.5px;color:var(--ink3);line-height:1.5}
+.hint.ok{color:var(--ok)}
+.hint.ok::before{content:"✓ ";font-weight:700}
+.drop{position:relative}
+.drop .menu{position:absolute;left:0;right:0;top:42px;background:#fff;border:1px solid var(--line);
+  border-radius:8px;box-shadow:0 12px 28px rgba(60,30,30,.13);padding:5px;display:none;z-index:9}
+.drop.open .menu{display:block}
+.drop .menu div{padding:7px 9px;border-radius:5px;font-size:13px;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
+.drop .menu div:hover{background:#FBF5F0}
+.drop .menu div span{font-size:11px;color:var(--ink3);white-space:nowrap}
+.upload{border:1.5px dashed var(--line);border-radius:10px;
+  display:grid;place-items:center;text-align:center;color:var(--ink3);font-size:12.5px;line-height:1.9;
+  background:var(--field);min-height:150px}
+.btn{height:40px;padding:0 26px;border:none;border-radius:7px;background:var(--wine);color:#fff;
+  font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;letter-spacing:.02em}
 .btn:hover{background:var(--wine-d)}
-.btn.gh{background:#fff;color:var(--wine);border:1px solid #E3CBD1}
-.btn.gh:hover{background:#FBF3F5}
-.aibox{margin-top:4px;border:1px dashed #C9D8EC;background:#F5F9FE;border-radius:10px;padding:16px 18px}
-.aibox .t{font-size:12px;color:#3A5D8F;font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:6px}
-.aibox .t i{width:6px;height:6px;border-radius:50%;background:#3A5D8F;display:block;animation:pulse 1.6s infinite}
-@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
-.aibox .tags{margin:0}
-table{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
-th{text-align:left;font-size:11.5px;color:var(--ink3);font-weight:500;padding:11px 12px;border-bottom:1px solid var(--line);background:#FBF8F5}
-td{padding:12px;border-bottom:1px solid #F3EEEA;color:var(--ink2)}
-tr:last-child td{border-bottom:0}
-.bar-b{height:6px;border-radius:4px;background:#EFE9E4;overflow:hidden;width:74px;display:inline-block;vertical-align:middle}
-.bar-b i{display:block;height:100%;background:linear-gradient(90deg,var(--wine),#C6546A);border-radius:4px}
-.dlg{position:fixed;inset:0;background:rgba(24,18,20,.6);display:none;place-items:center;z-index:80;padding:30px}
-.dlg.on{display:grid}
-.dlg .box{background:#fff;border-radius:16px;max-width:520px;width:100%;padding:26px 28px;position:relative;
-box-shadow:0 30px 80px rgba(0,0,0,.3)}
-.dlg .x{position:absolute;right:16px;top:14px;border:0;background:none;font-size:18px;color:var(--ink3);cursor:pointer}
-.dlg h3{font-size:19px;margin-bottom:8px;padding-right:30px}
-.score{margin-top:18px;background:#FCF9F7;border-radius:10px;padding:16px 18px}
-.score div{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;color:var(--ink2);
-padding:7px 0}
-.score b{color:var(--wine);font-size:14px}
-.note{margin-top:16px;font-size:12px;color:var(--ink3);line-height:1.9;border-top:1px dashed var(--line);padding-top:14px}
-.toast{position:fixed;left:50%;bottom:36px;transform:translate(-50%,20px);background:rgba(30,35,40,.92);color:#fff;
-padding:11px 22px;border-radius:24px;font-size:13px;opacity:0;transition:.3s;z-index:99;pointer-events:none}
-.toast.on{opacity:1;transform:translate(-50%,0)}
-@media(max-width:760px){nav{display:none}.row{grid-template-columns:1fr}main{padding:18px 14px 60px}}
+.btn.ghost{background:#fff;color:var(--ink2);border:1px solid var(--line)}
+.actions{grid-column:1/-1;display:flex;gap:12px;align-items:center;margin-top:4px;flex-wrap:wrap}
+
+.want{display:grid;gap:14px;margin-top:16px}
+.wcard{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:#fff;
+  display:grid;grid-template-columns:1fr 250px;gap:20px;align-items:center}
+.wcard h4{font-size:14.5px;font-weight:600;margin-bottom:4px;line-height:1.5}
+.wcard .wm2{font-size:12px;color:var(--ink3)}
+.wtag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:4px;background:#F4F1EC;
+  color:var(--ink2);margin-right:6px;margin-top:7px}
+.score{display:grid;gap:7px}
+.sline{display:grid;grid-template-columns:34px 1fr 30px;align-items:center;gap:9px;font-size:11.5px;color:var(--ink2)}
+.bar{height:6px;border-radius:3px;background:#F1EDE6;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--wine-l);border-radius:3px}
+.sline b{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;color:var(--wine)}
+
+table{width:100%;border-collapse:collapse;margin-top:16px;font-size:13px}
+th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line2)}
+th{font-size:12px;color:var(--ink3);font-weight:500;background:#FBF8F3}
+td.n{font-variant-numeric:tabular-nums}
+.wbar{display:inline-block;width:86px;height:6px;border-radius:3px;background:#F1EDE6;vertical-align:1px;margin-right:8px;overflow:hidden}
+.wbar i{display:block;height:100%;background:var(--wine-l)}
+
+.modal{position:fixed;inset:0;background:rgba(32,20,20,.55);display:none;place-items:center;z-index:99;padding:24px}
+.modal.on{display:grid}
+.mbox{background:#fff;border-radius:14px;width:min(560px,100%);padding:24px 26px;box-shadow:0 24px 60px rgba(0,0,0,.25)}
+.mbox h3{font-size:16px;font-weight:700;margin-bottom:3px}
+.mbox .sub2{font-size:12px;color:var(--ink3);margin-bottom:16px}
+.mclose{float:right;cursor:pointer;color:var(--ink3);font-size:18px;line-height:1}
+.mrow{display:flex;justify-content:space-between;font-size:12.5px;padding:9px 0;border-bottom:1px solid var(--line2)}
+.mrow b{font-variant-numeric:tabular-nums}
+.mtotal{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px}
+.mtotal span{font-size:13px;color:var(--ink2)}
+.mtotal b{font-size:26px;color:var(--wine);font-variant-numeric:tabular-nums}
+.mbtns{display:flex;gap:10px;margin-top:18px}
+.mbtns .btn{flex:1;height:38px;font-size:13px}
+
+.foot{background:var(--wine-d);color:rgba(255,255,255,.72);margin-top:40px;padding:30px 0}
+.foot .in{max-width:1160px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.foot h5{color:#fff;font-size:13px;font-weight:600;margin-bottom:8px}
+.foot p{font-size:11.5px;line-height:1.9}
+.foot .r{text-align:right;font-size:11.5px}
+.foot a{color:rgba(255,255,255,.86)}
+.foot a:hover{color:#fff}
+.foot .r a{margin-left:14px}
+
+@media(max-width:860px){
+  .top{padding:0 14px;gap:12px}
+  .nav{overflow-x:auto;gap:0;margin-left:8px}
+  .nav a{padding:0 10px;font-size:12.5px}
+  .me{display:none}
+  .wrap{padding:16px 14px 40px}
+  .panel{padding:18px 16px;border-radius:10px}
+  .row{grid-template-columns:52px 1fr;gap:10px 12px;padding:13px 2px}
+  .thumb{width:52px;height:52px;font-size:22px}
+  .row .price,.row .rtime,.row .rloc,.row .rbtn{grid-column:2}
+  .row .price{display:flex;gap:8px;align-items:baseline}
+  .price s{display:inline}
+  .row .rbtn{justify-self:start;margin-top:2px}
+  .form{grid-template-columns:1fr;gap:16px}
+  .form>*{grid-column:1!important;grid-row:auto!important}
+  .upload{grid-column:1;grid-row:auto;min-height:110px}
+  .wcard{grid-template-columns:1fr;gap:12px}
+  .phead{flex-direction:column;align-items:flex-start;gap:3px}
+  table{font-size:12px}
+  th,td{padding:9px 6px}
+  .foot .in{flex-direction:column}
+  .foot .r{text-align:left}
+  .foot .r a{margin:0 14px 0 0}
+}
 </style>
 </head>
 <body>
-<header>
-  <div class="logo"><i>川</i>校园二手集市</div>
-  <nav>
-    <button class="on" data-v="home">首页</button>
-    <button data-v="post">发布闲置</button>
-    <button data-v="match">求购大厅</button>
-    <button data-v="admin">管理后台</button>
-  </nav>
-  <div class="who"><span>陈园园</span><span>VOV · 退出</span></div>
-</header>
 
-<main>
-  <!-- 首页 -->
-  <section class="view on" id="v-home">
-    <div class="bar">
-      <span class="chip on">全部</span><span class="chip">教材书籍</span><span class="chip">数码电子</span>
-      <span class="chip">生活用品</span><span class="chip">运动户外</span>
-      <div class="search"><span>🔍</span><input id="q" placeholder="搜物品、校区、学长学姐…"></div>
+<div class="top">
+  <div class="logo"><div class="mk">s</div>校园二手集市</div>
+  <div class="nav" id="nav">
+    <a href="#" data-v="home" class="on">首页</a>
+    <a href="#" data-v="post">发布闲置</a>
+    <a href="#" data-v="want">求购大厅</a>
+    <a href="#" data-v="msg">私信消息</a>
+    <a href="#" data-v="admin">管理后台</a>
+  </div>
+  <div class="me">园园<b>陈</b></div>
+</div>
+
+<div class="wrap view" id="v-home">
+  <div class="panel">
+    <div class="phead">
+      <div>
+        <h1>在售闲置</h1>
+        <p class="tip">江安校区 · 共 26 件在售 · 按三因子匹配度排序</p>
+      </div>
+      <span class="meta">更新于 12-05 18:20</span>
     </div>
-    <div class="grid" id="list"></div>
-  </section>
+    <div class="rows" id="rows"></div>
+  </div>
+</div>
 
-  <!-- 发布 -->
-  <section class="view" id="v-post">
-    <div class="panel">
-      <h3>发布二手闲置</h3>
-      <p class="hint">填写时即时校验：名称查重、同类均价、AI 标签提取都会在下方实时反馈。今日已发布 2 件 · AI 语义匹配已启用</p>
-      <div class="row">
-        <div class="fld"><label>物品名称<i>*</i></label><input id="pn" placeholder="例：24 寸 1080P 液晶显示器">
-          <div class="tip" id="pnt">输入后自动查重</div></div>
-        <div class="fld"><label>物品分类<i>*</i></label>
-          <select id="pc"><option>数码电子</option><option>教材书籍</option><option>生活用品</option><option>运动户外</option></select>
-          <div class="tip">决定撮合时的分类权重</div></div>
+<div class="wrap view" id="v-post" style="display:none">
+  <div class="panel">
+    <div class="phead">
+      <h1>发布二手闲置</h1>
+      <span class="meta">今日已发布 2 件 · AI 语义匹配已启用</span>
+    </div>
+    <div class="form">
+      <div class="fld">
+        <label>物品名称<i>*</i></label>
+        <div class="drop" id="dropName">
+          <input id="fName" placeholder="例：便携蓝牙音箱 白色" autocomplete="off">
+          <div class="menu">
+            <div data-fill="便携蓝牙音箱 白色">便携蓝牙音箱 白色<span>历史商品</span></div>
+            <div data-fill="AirPods 4 降噪款 蓝牙耳机">AirPods 4 降噪款 蓝牙耳机<span>历史商品</span></div>
+            <div data-fill="Kindle Paperwhite 4">Kindle Paperwhite 4<span>同类均价 462</span></div>
+          </div>
+        </div>
+        <p class="hint" id="hName">输入后自动查重，同名商品会提示历史成交价</p>
       </div>
-      <div class="row">
-        <div class="fld"><label>期望售价（元）<i>*</i></label><input id="pp" type="number" placeholder="320">
-          <div class="tip" id="ppt">同类商品均价 46 元</div></div>
-        <div class="fld"><label>购入原价（元）</label><input id="po" type="number" placeholder="填写原价可让买家更快下单">
-          <div class="tip">原价与现价差会进入撮合打分</div></div>
+      <div class="fld">
+        <label>物品分类<i>*</i></label>
+        <select id="fCat">
+          <option>数码电子</option><option>教材书籍</option><option>运动器材</option>
+          <option>乐器音响</option><option>生活用品</option><option>服饰鞋包</option>
+        </select>
+        <p class="hint">分类决定撮合权重的初值</p>
       </div>
-      <div class="row">
-        <div class="fld"><label>物品成色<i>*</i></label>
-          <select><option>八成新</option><option>九成新</option><option>七成新</option><option>全新未拆</option></select></div>
-        <div class="fld"><label>校区<i>*</i></label>
-          <select><option>江安校区</option><option>望江校区</option><option>华西校区</option><option>眉山校区</option></select></div>
+
+      <div class="fld">
+        <label>期望售价（元）<i>*</i></label>
+        <input id="fPrice" type="number" placeholder="填写你希望的成交价">
+        <p class="hint" id="hPrice">参考同类均价后，建议浮动 10% 以内</p>
       </div>
-      <div class="fld"><label>自定义交易地点<i>*</i></label>
+      <div class="fld">
+        <label>购入原价（元）</label>
+        <input id="fOrig" type="number" placeholder="填写原价可让买家更快下单">
+        <p class="hint" id="hOrig">原价用于展示折价率，不参与匹配</p>
+      </div>
+
+      <div class="fld">
+        <label>物品成色<i>*</i></label>
+        <select><option>全新未拆</option><option>几乎全新</option><option selected>八成新</option><option>七成新</option></select>
+      </div>
+      <div class="fld">
+        <label>校区<i>*</i></label>
+        <select><option selected>江安校区</option><option>望江校区</option><option>华西校区</option><option>眉山校区</option></select>
+      </div>
+
+      <div class="fld wide">
+        <label>自定义交易地点<i>*</i></label>
         <input placeholder="例：江安校区图书馆北门、青春广场、望江体育馆东门">
-        <div class="tip">校区固定为江安、望江、华西、眉山；具体碰面位置可自由填写，建议选校内公共区域。</div></div>
-      <div class="aibox">
-        <div class="t"><i></i>AI 标签提取（发布时自动生成，可删改）</div>
-        <div class="tags" id="ptags"><span class="tag ai">等待输入标题…</span></div>
+        <p class="hint">校区固定为江安、望江、华西、眉山；具体碰面位置可自由填写，建议选校内公共区域。</p>
       </div>
-      <div style="display:flex;gap:10px;margin-top:22px">
-        <button class="btn" id="pub">提交发布</button>
-        <button class="btn gh" id="save">存为草稿</button>
+
+      <div class="fld">
+        <label>交易截止时间</label>
+        <input type="date">
+        <p class="hint">不填则长期有效；到期未成交自动下架并进入降价提醒。</p>
+      </div>
+
+      <div class="upload">点击选择图片<br><span style="font-size:11px">自动压缩后上传 · 最多 5 张</span></div>
+
+      <div class="actions">
+        <button class="btn" id="publish">提交并进入撮合队列</button>
+        <button class="btn ghost">存为草稿</button>
+        <span class="hint" id="pubMsg" style="margin-left:6px"></span>
       </div>
     </div>
-  </section>
+  </div>
+</div>
 
-  <!-- 求购 -->
-  <section class="view" id="v-match">
-    <div class="panel" style="margin-bottom:18px">
-      <h3>求购大厅 · 三因子撮合</h3>
-      <p class="hint">发布一条求购后，系统按「语义相似 78% + 分类一致 12% + 价格匹配 10%」打分排序，把最可能成交的卖家排到最前。下面这条是示例求购，可以直接改。</p>
-      <div class="row">
-        <div class="fld"><label>求购物品</label><input id="wn" value="想收一台显示器，宿舍用"></div>
-        <div class="fld"><label>预算上限（元）</label><input id="wb" type="number" value="400"></div>
-      </div>
-      <button class="btn" id="run">重新计算撮合</button>
+<div class="wrap view" id="v-want" style="display:none">
+  <div class="panel">
+    <div class="phead">
+      <div><h1>求购大厅</h1><p class="tip">一句话描述需求即可，系统按三因子给出匹配清单</p></div>
+      <span class="meta">语义 78% · 分类 12% · 价格 10%</span>
     </div>
-    <div class="panel"><div id="mres"></div></div>
-  </section>
+    <div class="want" id="wants"></div>
+  </div>
+</div>
 
-  <!-- 后台 -->
-  <section class="view" id="v-admin">
-    <div class="panel">
-      <h3>AI 标签库维护</h3>
-      <p class="hint">标签作为语义匹配的基础特征：覆盖 6 个分类、20 个标签。权重越高越优先匹配，使用次数反映该标签在撮合中的实际贡献。</p>
-      <div class="aibox" style="margin-bottom:20px">
-        <div class="t"><i></i>新增标签</div>
-        <div class="row" style="gap:14px">
-          <div class="fld" style="margin-bottom:0"><label>标签名称</label><input placeholder="例：绘图板"></div>
-          <div class="fld" style="margin-bottom:0"><label>所属分类</label>
-            <select><option>数码电子</option><option>教材书籍</option><option>生活用品</option></select></div>
-        </div>
-        <div style="display:flex;gap:10px;align-items:center;margin-top:14px">
-          <div class="fld" style="margin-bottom:0;flex:1"><label>匹配权重（1–100）</label><input type="number" value="70"></div>
-          <button class="btn" style="margin-top:16px" id="addtag">添加标签</button>
-        </div>
+<div class="wrap view" id="v-msg" style="display:none">
+  <div class="panel">
+    <div class="phead"><h1>私信消息</h1><span class="meta">仅撮合成功后开放，双方各一条会话</span></div>
+    <div class="rows">
+      <div class="row" style="cursor:default">
+        <div class="thumb">💬</div>
+        <div><div class="rt">买家 · 小李</div><div class="rc">「音箱还在吗？今晚图书馆北门可以吗」</div></div>
+        <div class="price" style="font-size:12px;font-weight:400;color:var(--ink3)">未读 1</div>
+        <div class="rtime">18:04</div>
+        <div class="rloc">江安校区</div>
+        <div class="rbtn">进入会话</div>
       </div>
-      <div style="border:1px solid var(--line);border-radius:10px;overflow:hidden"><table id="tagtb"></table></div>
+      <div class="row" style="cursor:default">
+        <div class="thumb">💬</div>
+        <div><div class="rt">买家 · 阿泽</div><div class="rc">「AirPods 已约好周三中午，谢谢」</div></div>
+        <div class="price" style="font-size:12px;font-weight:400;color:var(--ink3)">已读</div>
+        <div class="rtime">昨天</div>
+        <div class="rloc">江安校区</div>
+        <div class="rbtn">已成交</div>
+      </div>
     </div>
-  </section>
-</main>
+  </div>
+</div>
 
-<div class="dlg" id="dlg"><div class="box">
-  <button class="x" id="dlgx">✕</button>
-  <h3 id="dt">—</h3>
-  <div style="color:#8A7A6E;font-size:12.5px" id="ds"></div>
-  <div class="score" id="dsc"></div>
-  <div class="note">三因子打分用于排序，不改变成交价。语义权重最高，是因为校园二手最大的成本是「描述对不上」——卖家写「显示器」，买家搜「屏幕」，靠分类和价格都救不回来。</div>
-</div></div>
-<div class="toast" id="toast"></div>
+<div class="wrap view" id="v-admin" style="display:none">
+  <div class="panel">
+    <div class="phead">
+      <div><h1>标签库与匹配权重</h1><p class="tip">编辑权重即时影响撮合排序，改完 30 秒内全量生效</p></div>
+      <span class="meta">最近修改 12-04 21:10 · 管理员</span>
+    </div>
+    <table>
+      <thead><tr><th>标签</th><th>归属维度</th><th>命中商品数</th><th>当前权重</th><th>状态</th></tr></thead>
+      <tbody>
+        <tr><td>降噪耳机</td><td>品类词</td><td class="n">42</td><td><span class="wbar"><i style="width:78%"></i></span>78%</td><td>启用</td></tr>
+        <tr><td>八成新及以上</td><td>成色词</td><td class="n">118</td><td><span class="wbar"><i style="width:62%"></i></span>62%</td><td>启用</td></tr>
+        <tr><td>可当面验货</td><td>信任词</td><td class="n">63</td><td><span class="wbar"><i style="width:55%"></i></span>55%</td><td>启用</td></tr>
+        <tr><td>教材教辅</td><td>品类词</td><td class="n">97</td><td><span class="wbar"><i style="width:48%"></i></span>48%</td><td>启用</td></tr>
+        <tr><td>包邮</td><td>交易词</td><td class="n">8</td><td><span class="wbar"><i style="width:12%"></i></span>12%</td><td>停用</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="foot">
+  <div class="in">
+    <div>
+      <h5>校园二手集市</h5>
+      <p>校园闲置流转平台：发布 → 审核 → AI 语义匹配 → 当面交易，全程零佣金。<br>
+      交易请在校内公共区域当面验货，遇到违规商品可向管理员举报。</p>
+    </div>
+    <div class="r">
+      <a href="../index.html">关于作品集</a><a href="#">交易规则</a><a href="#">意见反馈</a>
+      <p style="margin-top:8px">© 2026 校园二手集市 · 学生实训项目</p>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="md">
+  <div class="mbox">
+    <span class="mclose" id="mclose">×</span>
+    <h3 id="mTitle">便携蓝牙音箱 白色</h3>
+    <p class="sub2" id="mSub">卖家 园园 · 江安校区 · 八成新</p>
+    <div id="mLines"></div>
+    <div class="mtotal"><span>撮合总分（满分 100）</span><b id="mScore">86</b></div>
+    <p class="hint" style="margin-top:6px" id="mNote">语义相似度贡献最高：买家搜「音箱」，商品标题含「蓝牙音箱」且描述提到「宿舍外放」。</p>
+    <div class="mbtns"><button class="btn" id="mGo">发起撮合</button><button class="btn ghost">先看看别的</button></div>
+  </div>
+</div>
 
 <script>
 var DATA=[
- {id:1,t:'24 寸 1080P 液晶显示器',p:320,o:899,c:'数码电子',g:'八成新',loc:'江安 · 西区3栋',v:663,w:41,e:'🖥',bg:'linear-gradient(135deg,#EEF1F5,#DCE3EC)',tags:['显示器','1080P','宿舍']},
- {id:2,t:'41寸 民谣木吉他 带琴包',p:180,o:680,c:'运动户外',g:'七成新',loc:'江安 · 音乐社团',v:415,w:27,e:'🎸',bg:'linear-gradient(135deg,#FBF1E2,#F0DFC6)',tags:['吉他','41寸','乐器']},
- {id:3,t:'大容量学生双肩包 浅蓝色',p:35,o:129,c:'生活用品',g:'九成新',loc:'江安 · 东区6栋',v:271,w:21,e:'🎒',bg:'linear-gradient(135deg,#E9F0FA,#D3E0F2)',tags:['双肩包','大容量','浅蓝']},
- {id:4,t:'桌面小风扇 USB 静音款',p:25,o:59,c:'生活用品',g:'九成新',loc:'江安 · 图书馆',v:188,w:14,e:'🌀',bg:'linear-gradient(135deg,#EAF3EC,#D2E6D8)',tags:['风扇','静音','宿舍']},
- {id:5,t:'斯伯丁 7 号篮球 手感好',p:45,o:159,c:'运动户外',g:'八成新',loc:'江安 · 体育馆',v:326,w:19,e:'🏀',bg:'linear-gradient(135deg,#FBEEDD,#F2D9BC)',tags:['篮球','7号','斯伯丁']},
- {id:6,t:'捷安特 山地车 21 速',p:380,o:1280,c:'运动户外',g:'七成新',loc:'望江 · 南门',v:902,w:58,e:'🚲',bg:'linear-gradient(135deg,#EDEFF3,#D8DDE5)',tags:['山地车','21速','捷安特']}
+ {e:"🔊",t:"便携蓝牙音箱 白色",c:"数码电子 · 八成新",p:66,o:126,tm:"12-05 18:04",l:"江安校区 · 图书馆北门",s:86,
+  d:[["语义",78],["分类",12],["价格",10]]},
+ {e:"📱",t:"AirPods 4 降噪款",c:"数码电子 · 几乎全新",p:420,o:999,tm:"12-05 12:10",l:"江安校区 · 青春广场",s:91,
+  d:[["语义",78],["分类",12],["价格",10]]},
+ {e:"🚲",t:"捷安特 ATX 山地车",c:"运动器材 · 七成新",p:650,o:1680,tm:"12-04 18:30",l:"望江校区 · 北门车棚",s:74,
+  d:[["语义",62],["分类",12],["价格",10]]},
+ {e:"🖥️",t:"24 寸显示器 1080P",c:"数码电子 · 八成新",p:305,o:899,tm:"12-04 16:10",l:"江安校区 · 西区 3 栋",s:79,
+  d:[["语义",68],["分类",12],["价格",10]]},
+ {e:"🎸",t:"民谣吉他 41 寸",c:"乐器音响 · 八成新",p:160,o:680,tm:"12-03 20:00",l:"江安校区 · 音乐社团活动室",s:70,
+  d:[["语义",58],["分类",12],["价格",10]]},
+ {e:"📚",t:"《信息资源管理》教材",c:"教材书籍 · 九成新",p:18,o:56,tm:"12-03 09:20",l:"江安校区 · 一教 A 座",s:88,
+  d:[["语义",72],["分类",12],["价格",10]]}
 ];
-var TAGS=[['教材书籍',92,1286,182],['数学',85,742,96],['计算机',85,631,88],['英语',80,512,74],['考研',78,468,61],
- ['数码电子',76,402,57],['显示器',74,356,49],['充电宝',72,318,44],['生活用品',70,287,38],['运动户外',68,254,33]];
-function el(s){var d=document.createElement('div');d.innerHTML=s;return d.firstElementChild}
-function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('on');
- clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('on')},1800)}
+function money(n){return "¥"+n}
+var rows=document.getElementById('rows');
+DATA.forEach(function(o){
+  var d=document.createElement('div');d.className='row';
+  d.innerHTML='<div class="thumb">'+o.e+'</div>'+
+    '<div><div class="rt">'+o.t+(o.s>85?'<span class="badge">高匹配</span>':'')+'</div><div class="rc">'+o.c+'</div></div>'+
+    '<div class="price">'+money(o.p)+'<s>原价 '+money(o.o)+'</s></div>'+
+    '<div class="rtime">'+o.tm+'</div>'+
+    '<div class="rloc">'+o.l+'</div>'+
+    '<div class="rbtn">查看匹配</div>';
+  d.onclick=function(){open_(o)};
+  rows.appendChild(d);
+});
 
-function renderList(kw){
-  var box=document.getElementById('list');box.innerHTML='';
-  DATA.filter(function(d){return !kw||(d.t+d.c+d.loc).indexOf(kw)>-1}).forEach(function(d){
-    var c=el('<div class="card"><div class="ph" style="background:'+d.bg+'"><span>'+d.e+'</span><b>'+d.g+'</b></div>'+
-    '<div class="cb"><h4>'+d.t+'</h4><div class="price">¥'+d.p+'<s>原价 ¥'+d.o+'</s></div>'+
-    '<div class="tags">'+d.tags.map(function(t){return '<span class="tag">'+t+'</span>'}).join('')+'</div>'+
-    '<div class="meta"><span>'+d.loc+'</span><span>浏览 '+d.v+' · 想要 '+d.w+'</span></div></div></div>');
-    c.onclick=function(){openDetail(d)};
-    box.appendChild(c);
+var md=document.getElementById('md');
+function open_(o){
+  document.getElementById('mTitle').textContent=o.t;
+  document.getElementById('mSub').textContent='卖家 园园 · '+o.l.split(' · ')[0]+' · '+o.c.split(' · ')[1];
+  document.getElementById('mScore').textContent=o.s;
+  var L=document.getElementById('mLines');L.innerHTML='';
+  o.d.forEach(function(x){
+    var r=document.createElement('div');r.className='mrow';
+    r.innerHTML='<span>'+x[0]+'相似度</span><b>'+x[1]+'%</b>';
+    L.appendChild(r);
   });
+  md.classList.add('on');
 }
-function openDetail(d){
-  document.getElementById('dt').textContent=d.t;
-  document.getElementById('ds').textContent=d.loc+' · '+d.g+' · ¥'+d.p+'（原价 ¥'+d.o+'）';
-  var sem=Math.round(88-d.id*2), cat=12, pz=Math.round(Math.max(4,10-(d.p/120)));
-  document.getElementById('dsc').innerHTML=
-   '<div><span>语义相似度</span><span><b>'+sem+'%</b> <span class="bar-b"><i style="width:'+sem+'%"></i></span></span></div>'+
-   '<div><span>分类一致</span><b>+'+(cat-d.id%3)+'</b></div>'+
-   '<div><span>价格匹配</span><b>+'+(pz)+'</b></div>'+
-   '<div style="border-top:1px dashed #EDE6E1;margin-top:8px;padding-top:10px"><span>综合撮合分</span><b>'+(sem*0.78+ (cat-d.id%3)*0.12 + pz*0.1).toFixed(1)+'</b></div>';
-  document.getElementById('dlg').classList.add('on');
-}
-function renderMatch(){
-  var kw=document.getElementById('wn').value, bud=parseInt(document.getElementById('wb').value)||9999;
-  var rows=DATA.map(function(d){
-    var sem=d.t.indexOf('显示')>-1?78:(d.c==='数码电子'?52:31+ (d.id*3)%18);
-    var cat=d.c==='数码电子'?12:6;
-    var pz=Math.max(0,Math.min(10,Math.round(10-(d.p/bud)*4)));
-    return {d:d,sem:sem,cat:cat,pz:pz,score:+(sem*0.78+cat*0.12+pz*0.1).toFixed(1)};
-  }).sort(function(a,b){return b.score-a.score});
-  var h='<table><tr><th style="width:46%">匹配到的商品</th><th>语义</th><th>分类</th><th>价格</th><th>综合分</th></tr>';
-  rows.forEach(function(r){
-    h+='<tr><td style="color:var(--ink)">'+r.d.t+'<div style="font-size:11.5px;color:#98A1AA;margin-top:3px">¥'+r.d.p+' · '+r.d.loc+'</div></td>'+
-    '<td>'+r.sem+'%</td><td>+'+r.cat+'</td><td>+'+r.pz+'</td><td><b style="color:var(--wine)">'+r.score+'</b></td></tr>';
-  });
-  document.getElementById('mres').innerHTML=h+'</table><p style="font-size:12px;color:#98A1AA;margin-top:14px;line-height:1.9">示例求购「'+kw+'」，预算上限 ¥'+bud+'。14 个页面、9 个接口全部围绕这条链路：让一条求购在发布后 24 小时内被可能买得着的人看见。</p>';
-}
-function renderTags(){
-  var h='<tr><th style="width:24%">标签</th><th>所属分类</th><th>匹配权重</th><th>使用次数</th><th>近 7 日匹配</th><th>状态</th></tr>';
-  TAGS.forEach(function(t,i){
-    h+='<tr><td style="color:var(--ink);font-weight:500">'+t[0]+'</td><td>'+(i<1?'教材书籍':i<4?'教材书籍':i<8?'数码电子':'其他')+'</td>'+
-    '<td><span class="bar-b"><i style="width:'+t[1]+'%"></i></span> '+t[1]+'</td><td>'+t[2]+'</td><td>'+t[3]+'</td>'+
-    '<td style="color:var(--ok)">启用中</td></tr>';
-  });
-  document.getElementById('tagtb').innerHTML=h;
-}
-document.querySelectorAll('nav button').forEach(function(b){
-  b.onclick=function(){
-    document.querySelectorAll('nav button').forEach(function(x){x.classList.remove('on')});
-    b.classList.add('on');
-    document.querySelectorAll('.view').forEach(function(v){v.classList.remove('on')});
-    document.getElementById('v-'+b.dataset.v).classList.add('on');
-    if(b.dataset.v==='match')renderMatch();
-    if(b.dataset.v==='admin')renderTags();
-  };
-});
-document.getElementById('q').oninput=function(e){renderList(e.target.value.trim())};
-document.querySelectorAll('.chip').forEach(function(c){
-  c.onclick=function(){document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});
-  c.classList.add('on');renderList(c.textContent==='全部'?'':c.textContent)};
-});
-document.getElementById('pn').oninput=function(e){
-  var v=e.target.value.trim(),t=document.getElementById('pnt'),tl=document.getElementById('ptags');
-  if(v.length>2){
-    t.className='tip ok';t.textContent='✓ 名称可用，库内无重复';
-    var words=v.replace(/[0-9]+/g,'').split(/[\s，,]/).filter(function(x){return x.length>1}).slice(0,3);
-    tl.innerHTML=words.map(function(w){return '<span class="tag ai">'+w+'</span>'}).join('')+
-      '<span class="tag ai">二手</span><span class="tag ai">江安</span>';
-  }else{t.className='tip';t.textContent='输入后自动查重';tl.innerHTML='<span class="tag ai">等待输入标题…</span>'}
+document.getElementById('mclose').onclick=function(){md.classList.remove('on')};
+md.onclick=function(e){if(e.target===md)md.classList.remove('on')};
+document.getElementById('mGo').onclick=function(){
+  this.textContent='已发起 · 等待买家确认';this.style.background='#3F8A5B';
 };
-document.getElementById('pp').oninput=function(e){
-  var v=parseInt(e.target.value)||0,t=document.getElementById('ppt');
-  t.textContent=v?(v<46?'低于同类均价 46 元，成交会更快':'高于同类均价 46 元，建议附更多细节图'):'同类商品均价 46 元';
+
+var WANTS=[
+ {q:"想收一个能放宿舍的蓝牙音箱，预算 100 以内，最好白色",k:["数码电子","白色","预算 100"],s:[["语义",92],["分类",12],["价格",8]],hit:"便携蓝牙音箱 白色 · 匹配 3 件"},
+ {q:"有没有人出 AirPods，二手的就行，不要太贵",k:["数码电子","耳机","价格敏感"],s:[["语义",88],["分类",12],["价格",10]],hit:"AirPods 4 降噪款 · 匹配 2 件"},
+ {q:"求一本《信息资源管理》第三版，考试周急用",k:["教材书籍","急用","可自提"],s:[["语义",95],["分类",12],["价格",6]],hit:"《信息资源管理》教材 · 匹配 4 件"}
+];
+var wb=document.getElementById('wants');
+WANTS.forEach(function(w){
+  var d=document.createElement('div');d.className='wcard';
+  var bars=w.s.map(function(x){return '<div class="sline"><span>'+x[0]+'</span><div class="bar"><i style="width:'+x[1]+'%"></i></div><b>'+x[1]+'</b></div>'}).join('');
+  d.innerHTML='<div><h4>'+w.q+'</h4><div class="wm2">'+w.hit+'</div><div>'+w.k.map(function(k){return '<span class="wtag">'+k+'</span>'}).join('')+'</div></div><div class="score">'+bars+'</div>';
+  wb.appendChild(d);
+});
+
+var nav=document.getElementById('nav');
+nav.onclick=function(e){
+  var a=e.target.closest('a');if(!a)return;e.preventDefault();
+  [].forEach.call(nav.children,function(x){x.classList.toggle('on',x===a)});
+  var v=a.dataset.v;
+  ['home','post','want','msg','admin'].forEach(function(k){
+    document.getElementById('v-'+k).style.display=(k===v?'block':'none');
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
 };
-document.getElementById('pub').onclick=function(){toast('已提交，正在进入 AI 标签与撮合队列')};
-document.getElementById('save').onclick=function(){toast('已存为草稿')};
-document.getElementById('run').onclick=renderMatch;
-document.getElementById('addtag').onclick=function(){TAGS.unshift(['新标签',70,1,1]);renderTags();toast('标签已添加，下次撮合即生效')};
-document.getElementById('dlgx').onclick=function(){document.getElementById('dlg').classList.remove('on')};
-document.getElementById('dlg').onclick=function(e){if(e.target.id==='dlg')this.classList.remove('on')};
-renderList('');
+
+var fName=document.getElementById('fName'),hName=document.getElementById('hName'),
+    fPrice=document.getElementById('fPrice'),hPrice=document.getElementById('hPrice'),
+    fOrig=document.getElementById('fOrig'),hOrig=document.getElementById('hOrig'),
+    drop=document.getElementById('dropName');
+fName.addEventListener('focus',function(){drop.classList.add('open')});
+fName.addEventListener('input',function(){
+  drop.classList.add('open');
+  if(fName.value.length>=2){hName.className='hint ok';hName.textContent='名称可用，同类商品当前均价 462 元';}
+  else{hName.className='hint';hName.textContent='输入后自动查重，同名商品会提示历史成交价';}
+});
+document.addEventListener('click',function(e){if(!drop.contains(e.target))drop.classList.remove('open')});
+[].forEach.call(drop.querySelectorAll('.menu div'),function(d){
+  d.onclick=function(){fName.value=d.dataset.fill;drop.classList.remove('open');
+    hName.className='hint ok';hName.textContent='名称可用，同类商品当前均价 462 元';};
+});
+fPrice.addEventListener('input',function(){
+  var v=+fPrice.value;
+  if(v>0&&(!fOrig.value||v<=+fOrig.value)){hPrice.className='hint ok';hPrice.textContent='价格有效，低于同类均价，曝光权重 +8';}
+  else{hPrice.className='hint';hPrice.textContent='参考同类均价后，建议浮动 10% 以内';}
+});
+fOrig.addEventListener('input',function(){
+  if(+fOrig.value>0){
+    hOrig.className='hint ok';
+    hOrig.textContent='原价有效，折价率 '+Math.round((1-(+fPrice.value||0)/fOrig.value)*100)+'%';
+  }
+});
+document.getElementById('publish').onclick=function(){
+  var m=document.getElementById('pubMsg');
+  if(!fName.value||!fPrice.value){m.style.color='#B3261E';m.textContent='请先填写物品名称与期望售价';return;}
+  m.style.color='#3F8A5B';m.textContent='已进入撮合队列 · 预计 2 分钟内给出首批匹配';
+};
 </script>
 </body>
 </html>
