@@ -47,6 +47,15 @@ main{display:grid;gap:16px;min-width:0}
   .bar .c{display:none}
   .pg img{width:100%}
 }
+
+@media(max-width:900px){
+  html,body{overflow-x:hidden}
+  .layout{grid-template-columns:minmax(0,1fr)!important}
+  .layout>*{min-width:0!important}
+  nav.toc .items{min-width:0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .coverx,.coverx *{min-width:0}
+  .coverx h1,.coverx .lead2,.coverx .mini{overflow-wrap:anywhere}
+}
 </style>
 </head>
 <body>
