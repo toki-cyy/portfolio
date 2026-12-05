@@ -722,7 +722,7 @@ body.edt [contenteditable="true"]:focus{outline:2px solid #7FA46E;background:rgb
       <div>
         <div class="lbl">项目背景</div>
         <h2 class="rv d1" style="font-size:38px">校园二手，<br>难的不是「逛」，是<span class="hl">找到那个人</span>。</h2>
-        <p class="lead rv d2" style="margin-top:18px">12 个页面、22 个接口、6 个物品大类，后端只用 Node 内置 sqlite，零第三方依赖。这不是一个大而全的平台，是一个只验证一件事的系统：撮合到底有没有用。</p>
+        <p class="lead rv d2" style="margin-top:18px">江安、望江、华西、眉山四个校区，书和台灯都得靠人搬。12 个页面、22 个接口、6 个物品大类，后端只用 Node 内置 sqlite，零第三方依赖。这不是大而全的平台，是一个只验证一件事的系统：撮合到底有没有用。</p>
         <div class="card rv d3" style="margin-top:20px;padding:16px 18px;background:var(--mint-l);border-color:#CFE2D2;box-shadow:none">
           <p style="font-size:13px;line-height:1.85;color:#255C48"><b>验证假设</b>　如果撮合有效，一条求购的被响应率应高于「只按时间排序」的对照组。落地形态就是一个阈值：<b>55 分以上算有效匹配</b>，低于这个分不推。</p>
         </div>
@@ -731,14 +731,14 @@ body.edt [contenteditable="true"]:focus{outline:2px solid #7FA46E;background:rgb
         <div class="lbl">问题定义</div>
         <div class="arch">
           <div class="bx"><b>表面问题</b><span>商品少、没人逛、帖子沉得快</span></div>
-          <div class="bx p"><b>真实卡点</b><span>卖家看不见买家：求购发出去，只有主动点进来的人才看得见（来自访谈与自查，非线上数据）</span></div>
+          <div class="bx p"><b>真实卡点</b><span>卖家看不见买家：江安的一本书，望江需要的人刷不到；求购发出去，只有主动点进来的人才看得见（来自访谈与自查，非线上数据）</span></div>
           <div class="bx"><b>现有办法为什么不解决</b><span>群聊靠刷屏、论坛靠顶帖，都没有「谁可能接得住这个需求」的判断</span></div>
           <div class="bx k"><b>所以只做一件事</b><span>求购一发布就算一次，算出最可能接得住的三个人</span></div>
         </div>
-        <div class="figs rv d4" style="margin-top:14px;grid-template-columns:repeat(3,1fr)">
-          <div class="fig"><b style="font-size:34px">6<span class="u">类</span></b><span>物品大类</span></div>
-          <div class="fig m"><b style="font-size:34px">22</b><span>服务端接口</span></div>
-          <div class="fig"><b style="font-size:34px">0</b><span>第三方依赖</span></div>
+        <div class="figs rv d4" style="margin-top:30px;grid-template-columns:repeat(3,1fr);gap:18px">
+          <div class="fig"><b style="font-size:46px">6<span class="u">类</span></b><span>物品大类</span></div>
+          <div class="fig m"><b style="font-size:46px">22</b><span>服务端接口</span></div>
+          <div class="fig"><b style="font-size:46px">0</b><span>第三方依赖</span></div>
         </div>
       </div>
     </div>
@@ -772,7 +772,7 @@ body.edt [contenteditable="true"]:focus{outline:2px solid #7FA46E;background:rgb
             <div class="st" style="width:100%"><b>② 发布</b><span>边写描述边算，实时给标签和在售最接近 Top3</span></div>
             <div class="st" style="width:100%"><b>③ 求购</b><span>一句话 + 预算，返回 Top3，点「我有这件」直接建会话</span></div>
             <div class="st" style="width:100%"><b>④ 私信</b><span>按人幂等建会话，会话归属隔离，未读提醒</span></div>
-            <div class="st" style="width:100%"><b>⑤ 后台</b><span>待审商品通过/驳回，标签 1–100 权重，数据只读</span></div>
+            <div class="st" style="width:100%"><b>⑤ 审核</b><span>商品先进待审队列，管理员通过/驳回；有了真人这一关，首页才敢放陌生人的东西。标签 1–100 权重，数据只读</span></div>
           </div>
         </div>
       </div>
