@@ -722,95 +722,97 @@ body.edt [contenteditable="true"]:focus{outline:2px solid #7FA46E;background:rgb
       <div>
         <div class="lbl">项目背景</div>
         <h2 class="rv d1" style="font-size:38px">校园二手，<br>难的不是「逛」，是<span class="hl">找到那个人</span>。</h2>
-        <p class="lead rv d2" style="margin-top:18px">14 个页面、9 个接口、6 个物品大类。我不是要做一个大而全的平台，是要验证一件事：撮合到底有没有效。</p>
+        <p class="lead rv d2" style="margin-top:18px">12 个页面、22 个接口、6 个物品大类，后端只用 Node 内置 sqlite，零第三方依赖。这不是一个大而全的平台，是一个只验证一件事的系统：撮合到底有没有用。</p>
         <div class="card rv d3" style="margin-top:20px;padding:16px 18px;background:var(--mint-l);border-color:#CFE2D2;box-shadow:none">
-          <p style="font-size:13px;line-height:1.85;color:#255C48"><b>验证假设</b>　如果撮合有效，一条求购在 24 小时内的被响应率，应显著高于「只按时间排序」的对照组。</p>
+          <p style="font-size:13px;line-height:1.85;color:#255C48"><b>验证假设</b>　如果撮合有效，一条求购的被响应率应高于「只按时间排序」的对照组。落地形态就是一个阈值：<b>55 分以上算有效匹配</b>，低于这个分不推。</p>
         </div>
       </div>
       <div>
         <div class="lbl">问题定义</div>
         <div class="arch">
           <div class="bx"><b>表面问题</b><span>商品少、没人逛、帖子沉得快</span></div>
-          <div class="bx p"><b>真实卡点</b><span>卖家看不见买家：一条求购发出去，只有主动点进来的人才看得见 —— 这是假设，尚未有线上数据</span></div>
-          <div class="bx"><b>为什么不社交化</b><span>先给「被看见」，再谈「谈得成」；聊天是成交之后的事</span></div>
-          <div class="bx k"><b>所以只做一件事</b><span>让一条求购在发布后 24 小时内，被可能买得着的人看到</span></div>
+          <div class="bx p"><b>真实卡点</b><span>卖家看不见买家：求购发出去，只有主动点进来的人才看得见（来自访谈与自查，非线上数据）</span></div>
+          <div class="bx"><b>现有办法为什么不解决</b><span>群聊靠刷屏、论坛靠顶帖，都没有「谁可能接得住这个需求」的判断</span></div>
+          <div class="bx k"><b>所以只做一件事</b><span>求购一发布就算一次，算出最可能接得住的三个人</span></div>
         </div>
         <div class="figs rv d4" style="margin-top:14px;grid-template-columns:repeat(3,1fr)">
           <div class="fig"><b style="font-size:34px">6<span class="u">类</span></b><span>物品大类</span></div>
-          <div class="fig m"><b style="font-size:34px">14</b><span>页面</span></div>
-          <div class="fig"><b style="font-size:34px">9</b><span>接口</span></div>
+          <div class="fig m"><b style="font-size:34px">22</b><span>服务端接口</span></div>
+          <div class="fig"><b style="font-size:34px">0</b><span>第三方依赖</span></div>
         </div>
       </div>
     </div>
-        <div class="ft"><span>陈园园 · 作品集</span><div class="matlink"><span class="k">可点开</span><a href="market/index.html"><i>◈</i>打开可操作 Demo</a></div>
+        <div class="ft"><span>陈园园 · 作品集</span><div class="matlink"><span class="k">可点开</span><a href="https://scu-secondhand-market.onrender.com" target="_blank" rel="noopener"><i>◈</i>线上真实版本</a></div>
 <span>07 / 13</span></div>
   </section>
 
   <section class="slide" id="s9">
     <div class="hd rv"><span class="num">08</span><span class="tag"><b>校园集市</b> · 产品架构与用户流程</span></div>
     <div style="padding:6px 88px 0">
-      <h2 class="rv d1" style="font-size:31px">三因子撮合：<span class="hl">语义 78% + 分类 12% + 价格 10%</span>。</h2>
-      <p class="lead rv d2" style="margin-top:9px;font-size:13.5px">权重是初始设定、后台可调。语义最高，是因为校园二手最贵的一步是描述对不上：卖家写「显示器」，买家搜「屏幕」，靠分类和价格都救不回来。</p>
-      <div class="rv d3" style="display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:16px">
+      <h2 class="rv d1" style="font-size:30px">三因子打分：<span class="hl">语义 78% + 分类 12% + 价格 10%</span>。</h2>
+      <p class="lead rv d2" style="margin-top:8px;font-size:13px">语义走 Embedding（text-embedding-3-small，OpenAI 兼容协议）算余弦相似度；没配密钥或接口超时，降级成本地中文二元词切分 + 同义词表算重叠，页面标注「本地语义匹配」，用户看得见这一条是模型推的还是本机算的。向量按文本哈希存进 SQLite，同一段描述不重复调用。</p>
+      <div class="rv d3" style="display:grid;grid-template-columns:1.06fr .94fr;gap:24px;margin-top:14px">
         <div>
           <div class="lbl">产品架构</div>
           <div class="arch">
             <div class="lx lv c3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:9px">
-              <div class="bx"><b>发布端</b><span>表单 + 进度校验</span></div>
-              <div class="bx"><b>求购端</b><span>一句话描述需求</span></div>
-              <div class="bx"><b>后台</b><span>标签库与权重</span></div>
+              <div class="bx"><b>浏览器</b><span>12 页 + 14 脚本，无框架</span></div>
+              <div class="bx"><b>Node 服务</b><span>22 个接口，认证/商品/求购/私信/AI</span></div>
+              <div class="bx"><b>SQLite</b><span>单文件 12 张表：6 张核心 + 6 张辅助（附件、向量缓存、会话、验证码）</span></div>
             </div>
             <div style="text-align:center;color:var(--pink);font-size:12px">↓ 统一进入</div>
-            <div class="bx k"><b>撮合引擎 · 三因子打分</b><span>语义相似（按向量检索算，未接线上模型）· 分类一致 · 价格匹配，加权后推给双方</span></div>
-            <div class="bx p"><b>成交链路</b><span>站内私信 → 线下碰面 → 标记已成交</span></div>
+            <div class="bx k"><b>撮合引擎</b><span>文本向量 → 余弦 + 分类一致 + 价格契合 → 加权 → 55 分以上才进推荐位</span></div>
+            <div class="bx p"><b>成交链路</b><span>站内私信 → 校内当面验货 → 标记已成交</span></div>
           </div>
         </div>
         <div>
           <div class="lbl">用户流程</div>
-          <div class="flow" style="flex-direction:column;gap:8px">
-            <div class="st" style="width:100%"><b>① 发布 / 求购</b><span>填标题、分类、价格、校区、碰面点，提交前即时校验</span></div>
-            <div class="st" style="width:100%"><b>② 进入撮合队列</b><span>生成语义特征，打标签，按三因子匹配</span></div>
-            <div class="st" style="width:100%"><b>③ 双方互见</b><span>卖家收到「有人想收」，买家看到匹配清单</span></div>
-            <div class="st" style="width:100%"><b>④ 私信与成交</b><span>站内私信约时间地点，线下完成交易</span></div>
+          <div class="flow" style="flex-direction:column;gap:7px">
+            <div class="st" style="width:100%"><b>① 注册</b><span>13 位学号，HttpOnly Cookie，角色在服务端二次校验</span></div>
+            <div class="st" style="width:100%"><b>② 发布</b><span>边写描述边算，实时给标签和在售最接近 Top3</span></div>
+            <div class="st" style="width:100%"><b>③ 求购</b><span>一句话 + 预算，返回 Top3，点「我有这件」直接建会话</span></div>
+            <div class="st" style="width:100%"><b>④ 私信</b><span>按人幂等建会话，会话归属隔离，未读提醒</span></div>
+            <div class="st" style="width:100%"><b>⑤ 后台</b><span>待审商品通过/驳回，标签 1–100 权重，数据只读</span></div>
           </div>
         </div>
       </div>
-      <div class="rv d4" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px">
-        <div class="card" style="padding:13px 16px;box-shadow:none;background:#fff">
+      <div class="rv d4" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">
+        <div class="card" style="padding:12px 16px;box-shadow:none;background:#fff">
           <b style="font-size:12px;color:var(--mint-d)">做了</b>
-          <p class="sm" style="font-size:11.5px;margin-top:4px;line-height:1.75">三因子撮合引擎 · 发布前的字段级校验（标题、价格、分类逐项拦）</p>
+          <p class="sm" style="font-size:11.5px;margin-top:4px;line-height:1.75">AI 写描述（60–110 字）与提标签（3–6 个 + 一句卖点）；没密钥时 67 条本地词表兜底，演示不空场；找回密码 10 分钟过期、5 次上限、重置后踢掉其他会话</p>
         </div>
-        <div class="card" style="padding:13px 16px;box-shadow:none;background:var(--pink-ll);border-color:#F0DCE3">
+        <div class="card" style="padding:12px 16px;box-shadow:none;background:var(--pink-ll);border-color:#F0DCE3">
           <b style="font-size:12px;color:var(--pink-d)">没做</b>
-          <p class="sm" style="font-size:11.5px;margin-top:4px;line-height:1.75">站内支付（动资金会拉长验证周期）· 即时聊天入口 · 信用体系（没数据无从谈起）</p>
+          <p class="sm" style="font-size:11.5px;margin-top:4px;line-height:1.75">站内支付（动资金会拉长验证周期）· 信用体系（没有交易数据无从谈起）· 移动端 · 真实用户运营</p>
         </div>
       </div>
     </div>
-        <div class="ft"><span>陈园园 · 作品集</span><div class="matlink"><span class="k">可点开</span><a href="market/index.html"><i>◈</i>打开可操作 Demo</a></div>
+        <div class="ft"><span>陈园园 · 作品集</span><div class="matlink"><span class="k">可点开</span><a href="https://scu-secondhand-market.onrender.com" target="_blank" rel="noopener"><i>◈</i>线上真实版本</a></div>
 <span>08 / 13</span></div>
   </section>
 
   <section class="slide" id="s10">
     <div class="hd rv"><span class="num">09</span><span class="tag"><b>校园集市</b> · 原型与最终效果</span></div>
     <div style="padding:4px 88px 0">
-      <div class="lbl">可操作原型：首页 / 发布 / 撮合 / 后台四个视图都能点</div>
+      <div class="lbl">真实界面：列表 / 发布时实时匹配 / 后台标签库</div>
       <div class="rv d1" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
-        <div class="shot" style="height:300px;border-radius:10px;overflow:hidden;border:1px solid var(--line);box-shadow:0 8px 22px rgba(64,90,72,.09)"><img src="assets/img/mkt-list.jpg" alt="发布表单"></div>
-        <div class="shot" style="height:300px;border-radius:10px;overflow:hidden;border:1px solid var(--line);box-shadow:0 8px 22px rgba(64,90,72,.09)"><img src="assets/img/mkt-post.jpg" alt="撮合打分"></div>
-        <div class="shot" style="height:300px;border-radius:10px;overflow:hidden;border:1px solid var(--line);box-shadow:0 8px 22px rgba(64,90,72,.09)"><img src="assets/img/mkt-admin.jpg" alt="标签库"></div>
+        <div class="shot" style="height:296px;border-radius:10px;overflow:hidden;border:1px solid var(--line);box-shadow:0 8px 22px rgba(64,90,72,.09)"><img src="assets/img/mkt-list.jpg" alt="商品列表"></div>
+        <div class="shot" style="height:296px;border-radius:10px;overflow:hidden;border:1px solid var(--line);box-shadow:0 8px 22px rgba(64,90,72,.09)"><img src="assets/img/mkt-post.jpg" alt="发布时实时匹配"></div>
+        <div class="shot" style="height:296px;border-radius:10px;overflow:hidden;border:1px solid var(--line);box-shadow:0 8px 22px rgba(64,90,72,.09)"><img src="assets/img/mkt-admin.jpg" alt="后台标签库"></div>
       </div>
-      <div class="rv d2" style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px">
-        <div style="border-top:2px solid var(--pink);padding-top:9px"><b style="font-size:20px;color:var(--pink-d);font-family:'Noto Serif SC',serif">24h</b><p class="sm" style="font-size:11px;margin-top:2px">求购响应目标（设计）</p></div>
-        <div style="border-top:2px solid var(--pink);padding-top:9px"><b style="font-size:20px;color:var(--pink-d);font-family:'Noto Serif SC',serif">78%</b><p class="sm" style="font-size:11px;margin-top:2px">语义匹配权重</p></div>
-        <div style="border-top:2px solid var(--pink);padding-top:9px"><b style="font-size:20px;color:var(--pink-d);font-family:'Noto Serif SC',serif">5→3</b><p class="sm" style="font-size:11px;margin-top:2px">成交路径步数（设计）</p></div>
-        <div style="border-top:2px solid var(--pink);padding-top:9px"><b style="font-size:20px;color:var(--pink-d);font-family:'Noto Serif SC',serif">20</b><p class="sm" style="font-size:11px;margin-top:2px">标签覆盖 6 大类</p></div>
+      <div class="rv d2" style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px">
+        <div style="border-top:2px solid var(--pink);padding-top:8px"><b style="font-size:20px;color:var(--pink-d);font-family:'Noto Serif SC',serif">22</b><p class="sm" style="font-size:11px;margin-top:2px">接口全部跑通</p></div>
+        <div style="border-top:2px solid var(--pink);padding-top:8px"><b style="font-size:20px;color:var(--pink-d);font-family:'Noto Serif SC',serif">55 分</b><p class="sm" style="font-size:11px;margin-top:2px">有效匹配阈值</p></div>
+        <div style="border-top:2px solid var(--pink);padding-top:8px"><b style="font-size:20px;color:var(--pink-d);font-family:'Noto Serif SC',serif">67 条</b><p class="sm" style="font-size:11px;margin-top:2px">离线兜底词表</p></div>
+        <div style="border-top:2px solid var(--pink);padding-top:8px"><b style="font-size:20px;color:var(--pink-d);font-family:'Noto Serif SC',serif">0</b><p class="sm" style="font-size:11px;margin-top:2px">第三方依赖</p></div>
       </div>
+      <p class="rv d3" style="margin-top:12px;font-size:11.5px;color:var(--ink3);line-height:1.7">系统已部署可用，但没有真实用户；以上是设计与实现口径，不是运营数据。演示账号 <b style="color:var(--ink2)">2026131400001 / ScuStudent2026!</b>（Render 免费实例休眠，首次打开等 20–60 秒）。</p>
     </div>
     <div class="matbar">
-      <a class="mbtn" href="market/index.html" target="_blank" rel="noopener" style="border-color:#C6546A;background:#FDF6F7;color:#8C1A2C;font-weight:600"><i>◈</i>打开可操作 Demo</a>
+      <a class="mbtn" href="https://scu-secondhand-market.onrender.com" target="_blank" rel="noopener" style="border-color:#C6546A;background:#FDF6F7;color:#8C1A2C;font-weight:600"><i>◈</i>线上真实版本</a>
+      <a class="mbtn" href="market/index.html" target="_blank" rel="noopener"><i>◇</i>离线静态版</a>
       <button class="mbtn" data-mat="user"><i>▶</i>用户端演示</button>
       <button class="mbtn" data-mat="admin"><i>▶</i>后台演示</button>
-      <button class="mbtn" data-mat="a"><i>▣</i>标签库</button>
     </div>
     <div class="ft"><span>陈园园 · 作品集</span>
 <span>09 / 13</span></div>
