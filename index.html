@@ -418,7 +418,7 @@ body.film #sun{opacity:1}
 .toc .tn{grid-area:tn;font-family:"Noto Serif SC",serif;font-size:19px;color:var(--pink);letter-spacing:.06em}
 .toc .tm{grid-area:tm}
 .toc .tm h4{font-family:"Noto Serif SC",serif;font-size:21px;font-weight:600;color:var(--ink);letter-spacing:.02em}
-.toc .tm p{font-size:11.5px;color:var(--ink3);margin-top:3px;letter-spacing:.04em}
+.toc .tm p{font-size:12px;color:var(--ink2);margin-top:6px;letter-spacing:.03em}
 .toc .tq{grid-area:tq;font-size:13.5px;color:var(--ink2);line-height:1.6}
 .toc .pg{grid-area:pg;font-size:11px;color:var(--ink3);letter-spacing:.1em;text-align:right}
 .toc .go{grid-area:go;font-family:serif;font-size:20px;color:var(--pink);text-align:right;opacity:.55;transition:transform .4s,opacity .4s}
@@ -501,34 +501,34 @@ body.edt [contenteditable="true"]:focus{outline:2px solid #7FA46E;background:rgb
     <div class="ctwrap">
       <div class="cnum">CONTENTS</div>
       <h2 class="ctitle">四道题，四段<em>推演</em></h2>
-      <p class="csub">每个项目都按同一条线走完：背景 → 问题定义 → 架构 → 功能 → 流程 → 原型 → 效果。点任意一题直接进入。</p>
+      <p class="csub">陈园园 · 四川大学信息资源管理 2028 届 · 求职方向：产品经理（实习）<br>四个项目都按同一条线走完：背景 → 问题定义 → 架构 → 功能 → 流程 → 原型 → 效果。点任意一题进入。</p>
       <div class="toc">
         <a class="tr" data-s="2">
           <span class="tn">01</span>
-          <div class="tm"><h4>知拾</h4><p>个人知识管理工具 · 课程项目</p></div>
+          <div class="tm"><h4>知拾</h4><p>个人知识管理工具 · 用户研究 + 方案主笔</p></div>
           <p class="tq">一个只进不出的收藏夹，问题到底出在哪一步</p>
-          <span class="pg">P02 – P04</span>
+          <span class="pg">01 – 03</span>
           <span class="go">›</span>
         </a>
         <a class="tr" data-s="5">
           <span class="tn">02</span>
-          <div class="tm"><h4>百卅微光</h4><p>川大 130 周年校庆盲盒</p></div>
+          <div class="tm"><h4>百卅微光</h4><p>川大 130 周年校庆盲盒 · 独立完成</p></div>
           <p class="tq">预算被模具吃掉一半，造型还能怎么定</p>
-          <span class="pg">P05 – P07</span>
+          <span class="pg">04 – 06</span>
           <span class="go">›</span>
         </a>
         <a class="tr" data-s="8">
           <span class="tn">03</span>
-          <div class="tm"><h4>校园集市</h4><p>校园二手交易平台</p></div>
+          <div class="tm"><h4>校园集市</h4><p>校园二手交易平台 · 产品设计 + 前端实现</p></div>
           <p class="tq">有人逛没人买，瓶颈在流量还是在匹配</p>
-          <span class="pg">P08 – P10</span>
+          <span class="pg">07 – 09</span>
           <span class="go">›</span>
         </a>
         <a class="tr" data-s="11">
           <span class="tn">04</span>
-          <div class="tm"><h4>学院报账</h4><p>报销流程线上化</p></div>
+          <div class="tm"><h4>学院报账</h4><p>报销流程线上化 · 流程梳理 + 状态机设计</p></div>
           <p class="tq">单子总是被打回，是谁在什么时候卡住的</p>
-          <span class="pg">P11 – P12</span>
+          <span class="pg">10 – 11</span>
           <span class="go">›</span>
         </a>
       </div>
@@ -545,7 +545,7 @@ body.edt [contenteditable="true"]:focus{outline:2px solid #7FA46E;background:rgb
         <div class="lbl">项目背景</div>
         <h2 class="rv d1" style="font-size:38px">大学生的收藏夹，<br>是一条<span class="hl">只进不出的路</span>。</h2>
         <p class="lead rv d2" style="margin-top:18px">个人知识管理工具，课程项目《信息服务与用户研究》，三人小组，我负责用户研究与方案全案撰写。起因是我自己的收藏夹：三百多条链接，一条都没再打开过。</p>
-        <p class="sm rv d3" style="margin-top:14px;color:var(--ink3);line-height:1.9">如果连天天用电脑的人都是这个状态，那「收藏」这个动作到底在解决什么问题。</p>
+        <p class="sm rv d3" style="margin-top:14px;color:var(--ink3);line-height:1.9">天天用电脑的人尚且如此，那「收藏」这个动作，到底在解决什么问题。</p>
       </div>
       <div>
         <div class="lbl">问题定义：从「懒」到「没有唤起机制」</div>
@@ -590,7 +590,7 @@ body.edt [contenteditable="true"]:focus{outline:2px solid #7FA46E;background:rgb
             <div class="f"><b><i>01</i>剪藏即结构化</b><p>完成标准不是「存进去了」，而是「以后能用上」</p></div>
             <div class="f"><b><i>02</i>写作唤起</b><p>连打 30 字才触发，每次最多 3 条，可全局关闭</p></div>
             <div class="f"><b><i>03</i>AI 只出草稿</b><p>标题、标签、分类全可改，改过的会被记住</p></div>
-            <div class="f"><b><i>04</i>降级可用</b><p>AI 挂了回落纯剪藏，宁少一个功能不能存不进去</p></div>
+            <div class="f"><b><i>04</i>降级可用</b><p>AI 不可用时回落纯剪藏：宁可少一个功能，也不能存不进去</p></div>
           </div>
         </div>
       </div>
@@ -633,7 +633,7 @@ body.edt [contenteditable="true"]:focus{outline:2px solid #7FA46E;background:rgb
     <div class="body" style="display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center">
       <div>
         <div class="lbl">项目背景</div>
-        <h2 class="rv d1" style="font-size:38px">校庆文创，<br>真正的敌人是<span class="hl">成本结构</span>。</h2>
+        <h2 class="rv d1" style="font-size:38px">校庆文创，<br>真正的约束是<span class="hl">成本结构</span>。</h2>
         <p class="lead rv d2" style="margin-top:18px">四川大学 130 周年校庆盲盒，独立开发。不是先想六款造型再算钱 —— 是先算清一支盲盒能被多少钱做出来。</p>
         <div class="figs rv d3" style="margin-top:22px;grid-template-columns:repeat(3,1fr)">
           <div class="fig"><b style="font-size:38px">62<span class="u">%</span></b><span>模具打样占预算</span></div>
@@ -644,10 +644,10 @@ body.edt [contenteditable="true"]:focus{outline:2px solid #7FA46E;background:rgb
       <div>
         <div class="lbl">问题定义：约束先行</div>
         <div class="arch">
-          <div class="bx"><b>约束一 · 预算</b><span>预算测算：模具与打样吃掉 62%，留给造型和涂装的空间被压死</span></div>
+          <div class="bx"><b>约束一 · 预算</b><span>模具与打样占 62%（按工厂报价测算），留给造型和涂装的空间很薄</span></div>
           <div class="bx"><b>约束二 · 工艺</b><span>头身比越大越站不住，底座面积决定能不能独立陈列</span></div>
           <div class="bx"><b>约束三 · 装配</b><span>分件越多，人工装配成本与不良率越高</span></div>
-          <div class="bx k"><b>收敛结论</b><span>2.5 头身是三个约束交叉出来的唯一可行解，不是审美选择</span></div>
+          <div class="bx k"><b>收敛结论</b><span>2.5 头身是三条约束交叉出来的解：再大站不稳，再小没有辨识度</span></div>
         </div>
         <p class="sm rv d4" style="margin-top:12px;font-size:12px;color:var(--ink3);line-height:1.85">头再大站不住，身再长细节模成本失控。先接受约束，再谈创意。</p>
       </div>
@@ -675,7 +675,7 @@ body.edt [contenteditable="true"]:focus{outline:2px solid #7FA46E;background:rgb
           <div class="fgrid">
             <div class="f"><b><i>01</i>底座可拼</b><p>收藏的动机从「集齐」变成「拼成」，复购有了理由</p></div>
             <div class="f"><b><i>02</i>瞳孔统一</b><p>一套眼片复用到六款，模具费摊薄</p></div>
-            <div class="f"><b><i>03</i>SKU 4→3</b><p>砍掉最难做的两款，单价测算下探 18%</p></div>
+            <div class="f"><b><i>03</i>SKU 收 4→3</b><p>六款并进三个包装规格，去掉最难做的一组分件；单价测算下探 18%</p></div>
             <div class="f"><b><i>04</i>包装即展台</b><p>刀模一体化，省一个外盒成本</p></div>
           </div>
         </div>
@@ -693,7 +693,7 @@ body.edt [contenteditable="true"]:focus{outline:2px solid #7FA46E;background:rgb
   <section class="slide" id="s7">
     <div class="hd rv"><span class="num">06</span><span class="tag"><b>百卅微光</b> · 原型与最终效果</span></div>
     <div style="padding:4px 88px 0">
-      <div class="lbl">从草图到可下单的实物</div>
+      <div class="lbl">从草图到能开模的规格</div>
       <div class="rv d1" style="display:grid;grid-template-columns:320px 1fr;gap:18px">
         <div class="shot" style="height:330px;border-radius:10px;overflow:hidden;border:1px solid var(--line)"><img src="assets/img/turns.jpg" alt="三视图"></div>
         <div style="display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:10px">
@@ -736,7 +736,7 @@ body.edt [contenteditable="true"]:focus{outline:2px solid #7FA46E;background:rgb
           <div class="bx k"><b>所以只做一件事</b><span>让一条求购在发布后 24 小时内，被可能买得着的人看到</span></div>
         </div>
         <div class="figs rv d4" style="margin-top:14px;grid-template-columns:repeat(3,1fr)">
-          <div class="fig"><b style="font-size:34px">&lt;3<span class="u">%</span></b><span>浏览到成交</span></div>
+          <div class="fig"><b style="font-size:34px">6<span class="u">类</span></b><span>物品大类</span></div>
           <div class="fig m"><b style="font-size:34px">14</b><span>页面</span></div>
           <div class="fig"><b style="font-size:34px">9</b><span>接口</span></div>
         </div>
@@ -750,7 +750,7 @@ body.edt [contenteditable="true"]:focus{outline:2px solid #7FA46E;background:rgb
     <div class="hd rv"><span class="num">08</span><span class="tag"><b>校园集市</b> · 产品架构与用户流程</span></div>
     <div style="padding:6px 88px 0">
       <h2 class="rv d1" style="font-size:31px">三因子撮合：<span class="hl">语义 78% + 分类 12% + 价格 10%</span>。</h2>
-      <p class="lead rv d2" style="margin-top:9px;font-size:13.5px">语义权重最高，是因为校园二手最大的成本是描述对不上：卖家写「显示器」，买家搜「屏幕」，靠分类和价格都救不回来。</p>
+      <p class="lead rv d2" style="margin-top:9px;font-size:13.5px">权重是初始设定、后台可调。语义最高，是因为校园二手最贵的一步是描述对不上：卖家写「显示器」，买家搜「屏幕」，靠分类和价格都救不回来。</p>
       <div class="rv d3" style="display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:16px">
         <div>
           <div class="lbl">产品架构</div>
@@ -761,7 +761,7 @@ body.edt [contenteditable="true"]:focus{outline:2px solid #7FA46E;background:rgb
               <div class="bx"><b>后台</b><span>标签库与权重</span></div>
             </div>
             <div style="text-align:center;color:var(--pink);font-size:12px">↓ 统一进入</div>
-            <div class="bx k"><b>撮合引擎 · 三因子打分</b><span>语义相似（Embedding）· 分类一致 · 价格匹配，加权排序后推给双方</span></div>
+            <div class="bx k"><b>撮合引擎 · 三因子打分</b><span>语义相似（按向量检索算，未接线上模型）· 分类一致 · 价格匹配，加权后推给双方</span></div>
             <div class="bx p"><b>成交链路</b><span>站内私信 → 线下碰面 → 标记已成交</span></div>
           </div>
         </div>
@@ -778,7 +778,7 @@ body.edt [contenteditable="true"]:focus{outline:2px solid #7FA46E;background:rgb
       <div class="rv d4" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px">
         <div class="card" style="padding:13px 16px;box-shadow:none;background:#fff">
           <b style="font-size:12px;color:var(--mint-d)">做了</b>
-          <p class="sm" style="font-size:11.5px;margin-top:4px;line-height:1.75">三因子撮合 · 发布进度校验（退单退回多发生在提交前）</p>
+          <p class="sm" style="font-size:11.5px;margin-top:4px;line-height:1.75">三因子撮合引擎 · 发布前的字段级校验（标题、价格、分类逐项拦）</p>
         </div>
         <div class="card" style="padding:13px 16px;box-shadow:none;background:var(--pink-ll);border-color:#F0DCE3">
           <b style="font-size:12px;color:var(--pink-d)">没做</b>
@@ -821,8 +821,8 @@ body.edt [contenteditable="true"]:focus{outline:2px solid #7FA46E;background:rgb
     <div class="body" style="display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center">
       <div>
         <div class="lbl">项目背景</div>
-        <h2 class="rv d1" style="font-size:38px">报销退两次，<br>问题从来不在<span class="hl">最后一步</span>。</h2>
-        <p class="lead rv d2" style="margin-top:18px">学院经费报销流程线上化。流程跑在老师和同学脑子里的口头规则上：谁先签、什么票能报、差旅怎么算，全靠问。</p>
+        <h2 class="rv d1" style="font-size:38px">报销被退回两次，<br>问题不在<span class="hl">最后一步</span>。</h2>
+        <p class="lead rv d2" style="margin-top:18px">学院经费报销流程线上化，三人小组，我负责流程梳理、状态机设计与方案撰写。流程原本跑在老师和同学脑子里的口头规则上：谁先签、什么票能报、差旅怎么算，全靠问。</p>
         <div class="figs rv d3" style="margin-top:22px;grid-template-columns:repeat(3,1fr)">
           <div class="fig"><b style="font-size:38px">5<span class="u">级</span></b><span>签字链路</span></div>
           <div class="fig m"><b style="font-size:38px">9</b><span>单据状态</span></div>
@@ -876,7 +876,7 @@ body.edt [contenteditable="true"]:focus{outline:2px solid #7FA46E;background:rgb
           <div class="lbl" style="margin-bottom:11px">最终效果</div>
           <div style="display:grid;gap:9px">
             <div class="bx k"><b>把退回挡在提交前</b><span>目标：退回率下降一半，系统未上线，属设计预期</span></div>
-            <div class="bx"><b>平均处理时长缩短</b><span>状态可见，减少「卡在哪」的问询</span></div>
+            <div class="bx"><b>处理时长可解释</b><span>每一步都有状态和时间，减少「卡在哪了」的问询</span></div>
             <div class="bx p"><b>新手可自助</b><span>规则写进界面，不再依赖口头传授</span></div>
           </div>
         </div>
@@ -888,7 +888,7 @@ body.edt [contenteditable="true"]:focus{outline:2px solid #7FA46E;background:rgb
   <section class="slide end" id="s13">
     <div class="hd rv"><span class="num">10</span><span class="tag"><b>收束</b></span></div>
     <div style="margin:auto 0">
-      <h2 class="rv d1">四个项目，<br>其实是同一个动作的四次重复。</h2>
+      <h2 class="rv d1">四个项目，<br>其实是同一个动作的四次练习。</h2>
       <div class="four">
         <div class="rv d2"><b>先怀疑问题</b><p>用户说的"懒""沉底""慢"，都是解释，不是成因。</p></div>
         <div class="rv d3"><b>用最小样本验证</b><p>60 份问卷、6 人深访，先算过再下结论。</p></div>
