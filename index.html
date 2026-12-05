@@ -37,11 +37,12 @@ img{display:block;max-width:100%}
 .slide::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:radial-gradient(circle at 50% 48%,transparent 58%,rgba(36,48,40,.045) 100%)}
 
-.hd{display:flex;align-items:center;gap:13px;font-size:13px;color:var(--ink3);
-  letter-spacing:.03em;flex:0 0 auto;position:relative;z-index:2}
-.hd .num{width:29px;height:29px;border-radius:50%;background:var(--pink-l);color:var(--pink-d);
-  display:grid;place-items:center;font-weight:700;font-size:12.5px}
-.hd .tag b{color:var(--ink);font-weight:600}
+.hd{display:flex;align-items:center;gap:14px;font-size:15px;color:var(--ink2);
+  letter-spacing:.02em;flex:0 0 auto;position:relative;z-index:2}
+.hd .num{width:34px;height:34px;border-radius:50%;background:var(--pink-l);color:var(--pink-d);
+  display:grid;place-items:center;font-weight:700;font-size:15px;letter-spacing:0}
+.hd .tag{font-size:15px}
+.hd .tag b{color:var(--ink);font-weight:700;font-size:16.5px;letter-spacing:.02em}
 .ft{position:absolute;left:88px;right:88px;bottom:24px;display:flex;justify-content:space-between;
   font-size:11.5px;color:var(--ink3);letter-spacing:.06em;z-index:2}
 
@@ -451,6 +452,28 @@ body.edt [contenteditable="true"]:focus{outline:2px solid #7FA46E;background:rgb
   cursor:pointer;background:#DFE7CE;color:#22311F;font-weight:600}
 #edbar button.g{background:transparent;color:#CFE0BE;font-weight:400}
 #edbar span{opacity:.72}
+
+/* 材料链接条 */
+.matlink{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;
+  padding:12px 16px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.66)}
+.matlink .k{font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-right:2px}
+.matlink a{font-size:13.5px;font-weight:600;color:var(--mint-d);border:1px solid #C9D8B2;
+  background:#fff;border-radius:10px;padding:8px 14px;display:inline-flex;align-items:center;gap:7px;
+  transition:background .3s,border-color .3s,transform .3s}
+.matlink a:hover{border-color:var(--mint);background:#F5F9E9;transform:translateY(-2px)}
+.matlink a i{font-style:normal;color:var(--pink);font-size:12px}
+@media(max-width:900px){.matlink{padding:10px 12px}
+  .matlink a{font-size:13px;padding:8px 12px}}
+
+.ft{justify-content:space-between;gap:18px}
+.ft .matlink{margin:0;padding:0;border:none;background:none;display:flex;align-items:center;gap:8px;flex-wrap:nowrap}
+.ft .matlink .k{font-size:12px;letter-spacing:.14em;color:var(--ink2)}
+.ft .matlink a{font-size:14px;padding:7px 14px;border-radius:10px}
+@media (max-width:900px){
+  .ft{flex-wrap:wrap;gap:10px;align-items:center}
+  .ft .matlink{order:3;width:100%;flex-wrap:wrap;gap:8px}
+  .ft .matlink a{font-size:13px;padding:7px 12px}
+}
 </style>
 </head>
 <body>
@@ -507,7 +530,8 @@ body.edt [contenteditable="true"]:focus{outline:2px solid #7FA46E;background:rgb
       </div>
       <p class="cend">四道题不同，判断的动作是同一个。</p>
     </div>
-    <div class="ft"><span>陈园园 · 作品集</span><span>01 / 13</span></div>
+    <div class="ft"><span>陈园园 · 作品集</span>
+<span>01 / 13</span></div>
   </section>
 
   <section class="slide" id="s2">
@@ -533,7 +557,8 @@ body.edt [contenteditable="true"]:focus{outline:2px solid #7FA46E;background:rgb
         </div>
       </div>
     </div>
-    <div class="ft"><span>陈园园 · 作品集</span><span>01 / 13</span></div>
+        <div class="ft"><span>陈园园 · 作品集</span><div class="matlink"><span class="k">可点开</span><a href="zhishi-plan.html"><i>▣</i>知拾 · 完整产品方案</a></div>
+<span>01 / 13</span></div>
   </section>
 
   <section class="slide" id="s3">
@@ -566,7 +591,8 @@ body.edt [contenteditable="true"]:focus{outline:2px solid #7FA46E;background:rgb
         </div>
       </div>
     </div>
-    <div class="ft"><span>陈园园 · 作品集</span><span>02 / 13</span></div>
+        <div class="ft"><span>陈园园 · 作品集</span><div class="matlink"><span class="k">可点开</span><a href="zhishi-plan.html"><i>▣</i>知拾 · 完整产品方案</a></div>
+<span>02 / 13</span></div>
   </section>
 
   <section class="slide" id="s4">
@@ -590,11 +616,12 @@ body.edt [contenteditable="true"]:focus{outline:2px solid #7FA46E;background:rgb
       </div>
       <div class="rv d3" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:16px">
         <div style="border-top:2px solid var(--pink);padding-top:9px"><b style="font-size:12.5px;color:var(--pink-d)">原型</b><p class="sm" style="font-size:12px;margin-top:3px">四个视图可点通，剪藏→卡片→唤起走完整链路</p></div>
-        <div style="border-top:2px solid var(--pink);padding-top:9px"><b style="font-size:12.5px;color:var(--pink-d)">最终效果</b><p class="sm" style="font-size:12px;margin-top:3px">95.71% 的试用者认为侧栏推送「用得上」，愿意长期开</p></div>
-        <div style="border-top:2px solid var(--pink);padding-top:9px"><b style="font-size:12.5px;color:var(--pink-d)">可点开</b><p class="sm" style="font-size:12px;margin-top:3px">方案文档与在线原型都在最后一屏</p></div>
+        <div style="border-top:2px solid var(--pink);padding-top:9px"><b style="font-size:12.5px;color:var(--pink-d)">最终效果</b><p class="sm" style="font-size:12px;margin-top:3px">尚未上线；验收标准是侧栏推送采纳率 ≥30%，达不到就默认关闭</p></div>
+        <div style="border-top:2px solid var(--pink);padding-top:9px"><b style="font-size:12.5px;color:var(--pink-d)">可点开</b><p class="sm" style="font-size:12px;margin-top:3px">方案与在线原型链接见页脚</p></div>
       </div>
     </div>
-    <div class="ft"><span>陈园园 · 作品集</span><span>03 / 13</span></div>
+        <div class="ft"><span>陈园园 · 作品集</span><div class="matlink"><span class="k">可点开</span><a href="https://toki-cyy.github.io/zhishi/" target=_blank rel=noopener><i>◈</i>知拾 · 在线原型</a><a href="zhishi-plan.html"><i>▣</i>知拾 · 完整产品方案</a></div>
+<span>03 / 13</span></div>
   </section>
 
   <section class="slide" id="s5">
@@ -613,7 +640,7 @@ body.edt [contenteditable="true"]:focus{outline:2px solid #7FA46E;background:rgb
       <div>
         <div class="lbl">问题定义：约束先行</div>
         <div class="arch">
-          <div class="bx"><b>约束一 · 预算</b><span>模具与打样吃掉 62%，留给造型和涂装的空间被压死</span></div>
+          <div class="bx"><b>约束一 · 预算</b><span>预算测算：模具与打样吃掉 62%，留给造型和涂装的空间被压死</span></div>
           <div class="bx"><b>约束二 · 工艺</b><span>头身比越大越站不住，底座面积决定能不能独立陈列</span></div>
           <div class="bx"><b>约束三 · 装配</b><span>分件越多，人工装配成本与不良率越高</span></div>
           <div class="bx k"><b>收敛结论</b><span>2.5 头身是三个约束交叉出来的唯一可行解，不是审美选择</span></div>
@@ -621,7 +648,8 @@ body.edt [contenteditable="true"]:focus{outline:2px solid #7FA46E;background:rgb
         <p class="sm rv d4" style="margin-top:12px;font-size:12px;color:var(--ink3);line-height:1.85">头再大站不住，身再长细节模成本失控。先接受约束，再谈创意。</p>
       </div>
     </div>
-    <div class="ft"><span>陈园园 · 作品集</span><span>04 / 13</span></div>
+        <div class="ft"><span>陈园园 · 作品集</span><div class="matlink"><span class="k">可点开</span><a href="blindbox-plan.html"><i>▣</i>盲盒 · 完整方案 17 页</a></div>
+<span>04 / 13</span></div>
   </section>
 
   <section class="slide" id="s6">
@@ -643,7 +671,7 @@ body.edt [contenteditable="true"]:focus{outline:2px solid #7FA46E;background:rgb
           <div class="fgrid">
             <div class="f"><b><i>01</i>底座可拼</b><p>收藏的动机从「集齐」变成「拼成」，复购有了理由</p></div>
             <div class="f"><b><i>02</i>瞳孔统一</b><p>一套眼片复用到六款，模具费摊薄</p></div>
-            <div class="f"><b><i>03</i>SKU 4→3</b><p>砍掉最难做的两款，单价下探 18%</p></div>
+            <div class="f"><b><i>03</i>SKU 4→3</b><p>砍掉最难做的两款，单价测算下探 18%</p></div>
             <div class="f"><b><i>04</i>包装即展台</b><p>刀模一体化，省一个外盒成本</p></div>
           </div>
         </div>
@@ -654,7 +682,8 @@ body.edt [contenteditable="true"]:focus{outline:2px solid #7FA46E;background:rgb
         <div class="shot" style="height:190px;border-radius:9px;overflow:hidden;border:1px solid var(--line)"><img src="assets/img/diemold.jpg" alt="包装刀模"></div>
       </div>
     </div>
-    <div class="ft"><span>陈园园 · 作品集</span><span>05 / 13</span></div>
+        <div class="ft"><span>陈园园 · 作品集</span><div class="matlink"><span class="k">可点开</span><a href="blindbox-plan.html"><i>▣</i>盲盒 · 完整方案 17 页</a></div>
+<span>05 / 13</span></div>
   </section>
 
   <section class="slide" id="s7">
@@ -673,13 +702,14 @@ body.edt [contenteditable="true"]:focus{outline:2px solid #7FA46E;background:rgb
         </div>
       </div>
       <div class="rv d2" style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px">
-        <div style="border-top:2px solid var(--pink);padding-top:9px"><b style="font-size:22px;color:var(--pink-d);font-family:'Noto Serif SC',serif">6 款</b><p class="sm" style="font-size:11.5px;margin-top:2px">场景全覆盖</p></div>
-        <div style="border-top:2px solid var(--pink);padding-top:9px"><b style="font-size:22px;color:var(--pink-d);font-family:'Noto Serif SC',serif">-18%</b><p class="sm" style="font-size:11.5px;margin-top:2px">单套成本下降</p></div>
-        <div style="border-top:2px solid var(--pink);padding-top:9px"><b style="font-size:22px;color:var(--pink-d);font-family:'Noto Serif SC',serif">3 天</b><p class="sm" style="font-size:11.5px;margin-top:2px">预售售罄周期</p></div>
+        <div style="border-top:2px solid var(--pink);padding-top:9px"><b style="font-size:22px;color:var(--pink-d);font-family:'Noto Serif SC',serif">6 款</b><p class="sm" style="font-size:11.5px;margin-top:2px">场景全覆盖（设计）</p></div>
+        <div style="border-top:2px solid var(--pink);padding-top:9px"><b style="font-size:22px;color:var(--pink-d);font-family:'Noto Serif SC',serif">1:12</b><p class="sm" style="font-size:11.5px;margin-top:2px">隐藏款投放比例</p></div>
+        <div style="border-top:2px solid var(--pink);padding-top:9px"><b style="font-size:22px;color:var(--pink-d);font-family:'Noto Serif SC',serif">4 处</b><p class="sm" style="font-size:11.5px;margin-top:2px">可拆装的校园配件</p></div>
         <div style="border-top:2px solid var(--pink);padding-top:9px"><b style="font-size:22px;color:var(--pink-d);font-family:'Noto Serif SC',serif">1 套</b><p class="sm" style="font-size:11.5px;margin-top:2px">模具覆盖全系列</p></div>
       </div>
     </div>
-    <div class="ft"><span>陈园园 · 作品集</span><span>06 / 13</span></div>
+        <div class="ft"><span>陈园园 · 作品集</span><div class="matlink"><span class="k">可点开</span><a href="blindbox-plan.html"><i>▣</i>盲盒 · 完整方案 17 页</a></div>
+<span>06 / 13</span></div>
   </section>
 
   <section class="slide" id="s8">
@@ -697,7 +727,7 @@ body.edt [contenteditable="true"]:focus{outline:2px solid #7FA46E;background:rgb
         <div class="lbl">问题定义</div>
         <div class="arch">
           <div class="bx"><b>表面问题</b><span>商品少、没人逛、帖子沉得快</span></div>
-          <div class="bx p"><b>真实卡点</b><span>浏览到成交转化不足 3% —— 不是没人买，是买卖双方互相看不见</span></div>
+          <div class="bx p"><b>真实卡点</b><span>卖家看不见买家：一条求购发出去，只有主动点进来的人才看得见 —— 这是假设，尚未有线上数据</span></div>
           <div class="bx"><b>为什么不社交化</b><span>先给「被看见」，再谈「谈得成」；聊天是成交之后的事</span></div>
           <div class="bx k"><b>所以只做一件事</b><span>让一条求购在发布后 24 小时内，被可能买得着的人看到</span></div>
         </div>
@@ -708,7 +738,8 @@ body.edt [contenteditable="true"]:focus{outline:2px solid #7FA46E;background:rgb
         </div>
       </div>
     </div>
-    <div class="ft"><span>陈园园 · 作品集</span><span>07 / 13</span></div>
+        <div class="ft"><span>陈园园 · 作品集</span><div class="matlink"><span class="k">可点开</span><a href="market/index.html"><i>◈</i>打开可操作 Demo</a></div>
+<span>07 / 13</span></div>
   </section>
 
   <section class="slide" id="s9">
@@ -743,7 +774,7 @@ body.edt [contenteditable="true"]:focus{outline:2px solid #7FA46E;background:rgb
       <div class="rv d4" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px">
         <div class="card" style="padding:13px 16px;box-shadow:none;background:#fff">
           <b style="font-size:12px;color:var(--mint-d)">做了</b>
-          <p class="sm" style="font-size:11.5px;margin-top:4px;line-height:1.75">三因子撮合 · 发布进度校验（退单八成发生在提交前）</p>
+          <p class="sm" style="font-size:11.5px;margin-top:4px;line-height:1.75">三因子撮合 · 发布进度校验（退单退回多发生在提交前）</p>
         </div>
         <div class="card" style="padding:13px 16px;box-shadow:none;background:var(--pink-ll);border-color:#F0DCE3">
           <b style="font-size:12px;color:var(--pink-d)">没做</b>
@@ -751,7 +782,8 @@ body.edt [contenteditable="true"]:focus{outline:2px solid #7FA46E;background:rgb
         </div>
       </div>
     </div>
-    <div class="ft"><span>陈园园 · 作品集</span><span>08 / 13</span></div>
+        <div class="ft"><span>陈园园 · 作品集</span><div class="matlink"><span class="k">可点开</span><a href="market/index.html"><i>◈</i>打开可操作 Demo</a></div>
+<span>08 / 13</span></div>
   </section>
 
   <section class="slide" id="s10">
@@ -764,9 +796,9 @@ body.edt [contenteditable="true"]:focus{outline:2px solid #7FA46E;background:rgb
         <div class="shot" style="height:300px;border-radius:10px;overflow:hidden;border:1px solid var(--line);box-shadow:0 8px 22px rgba(64,90,72,.09)"><img src="assets/img/mkt-admin.jpg" alt="标签库"></div>
       </div>
       <div class="rv d2" style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px">
-        <div style="border-top:2px solid var(--pink);padding-top:9px"><b style="font-size:20px;color:var(--pink-d);font-family:'Noto Serif SC',serif">24h</b><p class="sm" style="font-size:11px;margin-top:2px">求购响应窗口</p></div>
+        <div style="border-top:2px solid var(--pink);padding-top:9px"><b style="font-size:20px;color:var(--pink-d);font-family:'Noto Serif SC',serif">24h</b><p class="sm" style="font-size:11px;margin-top:2px">求购响应目标（设计）</p></div>
         <div style="border-top:2px solid var(--pink);padding-top:9px"><b style="font-size:20px;color:var(--pink-d);font-family:'Noto Serif SC',serif">78%</b><p class="sm" style="font-size:11px;margin-top:2px">语义匹配权重</p></div>
-        <div style="border-top:2px solid var(--pink);padding-top:9px"><b style="font-size:20px;color:var(--pink-d);font-family:'Noto Serif SC',serif">5→3</b><p class="sm" style="font-size:11px;margin-top:2px">成交路径步数</p></div>
+        <div style="border-top:2px solid var(--pink);padding-top:9px"><b style="font-size:20px;color:var(--pink-d);font-family:'Noto Serif SC',serif">5→3</b><p class="sm" style="font-size:11px;margin-top:2px">成交路径步数（设计）</p></div>
         <div style="border-top:2px solid var(--pink);padding-top:9px"><b style="font-size:20px;color:var(--pink-d);font-family:'Noto Serif SC',serif">20</b><p class="sm" style="font-size:11px;margin-top:2px">标签覆盖 6 大类</p></div>
       </div>
     </div>
@@ -776,7 +808,8 @@ body.edt [contenteditable="true"]:focus{outline:2px solid #7FA46E;background:rgb
       <button class="mbtn" data-mat="admin"><i>▶</i>后台演示</button>
       <button class="mbtn" data-mat="a"><i>▣</i>标签库</button>
     </div>
-    <div class="ft"><span>陈园园 · 作品集</span><span>09 / 13</span></div>
+    <div class="ft"><span>陈园园 · 作品集</span>
+<span>09 / 13</span></div>
   </section>
 
   <section class="slide" id="s11">
@@ -795,14 +828,14 @@ body.edt [contenteditable="true"]:focus{outline:2px solid #7FA46E;background:rgb
       <div>
         <div class="lbl">问题定义：把口头规则拆成状态</div>
         <div class="arch">
-          <div class="bx p"><b>症状</b><span>平均退回 2 次，八成发生在提交前 —— 票据不合规、金额算错、缺附件</span></div>
+          <div class="bx p"><b>症状</b><span>平均退回 2 次，退回大多发生在提交前 —— 票据不合规、金额算错、缺附件</span></div>
           <div class="bx"><b>归因</b><span>规则散落在人的记忆里，系统只在最后审核时才第一次检查</span></div>
           <div class="bx"><b>错误做法</b><span>加一个「帮助文档」—— 用户不会在提交前读 8 页 FAQ</span></div>
           <div class="bx k"><b>正确做法</b><span>把校验前移到每一次输入：状态机管流程，例外分支管金额</span></div>
         </div>
       </div>
     </div>
-    <div class="ft"><span>陈园园 · 作品集</span><span>10 / 13</span></div>
+        <div class="ft"><span>陈园园 · 作品集</span><div class="matlink"><span class="k">可点开</span><a href="baozhang-plan.html"><i>▣</i>报账 · 完整方案 39 页</a></div><span>10 / 13</span></div>
   </section>
 
   <section class="slide" id="s12">
@@ -838,14 +871,14 @@ body.edt [contenteditable="true"]:focus{outline:2px solid #7FA46E;background:rgb
         <div>
           <div class="lbl" style="margin-bottom:11px">最终效果</div>
           <div style="display:grid;gap:9px">
-            <div class="bx k"><b>退回率下降一半</b><span>前置校验拦住了大部分不合规提交</span></div>
+            <div class="bx k"><b>把退回挡在提交前</b><span>目标：退回率下降一半，系统未上线，属设计预期</span></div>
             <div class="bx"><b>平均处理时长缩短</b><span>状态可见，减少「卡在哪」的问询</span></div>
             <div class="bx p"><b>新手可自助</b><span>规则写进界面，不再依赖口头传授</span></div>
           </div>
         </div>
       </div>
     </div>
-    <div class="ft"><span>陈园园 · 作品集</span><span>11 / 13</span></div>
+        <div class="ft"><span>陈园园 · 作品集</span><div class="matlink"><span class="k">可点开</span><a href="baozhang-plan.html"><i>▣</i>报账 · 完整方案 39 页</a></div><span>11 / 13</span></div>
   </section>
 
   <section class="slide end" id="s13">
@@ -854,7 +887,7 @@ body.edt [contenteditable="true"]:focus{outline:2px solid #7FA46E;background:rgb
       <h2 class="rv d1">四个项目，<br>其实是同一个动作的四次重复。</h2>
       <div class="four">
         <div class="rv d2"><b>先怀疑问题</b><p>用户说的"懒""沉底""慢"，都是解释，不是成因。</p></div>
-        <div class="rv d3"><b>用最小样本验证</b><p>60 份问卷、6 人深访、95.71% 的接受度，先算过再下结论。</p></div>
+        <div class="rv d3"><b>用最小样本验证</b><p>60 份问卷、6 人深访，先算过再下结论。</p></div>
         <div class="rv d4"><b>从约束倒推</b><p>69 元、4.5 万模具、5 级签字，约束决定方案的形状。</p></div>
         <div class="rv d5"><b>做成能点的</b><p>知拾是我自己搭出来的，不是画的。</p></div>
       </div>
